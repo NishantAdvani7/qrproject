@@ -75,5 +75,9 @@ a{
     margin-top: -10vh;
  }
 
-
+#aboutcomapny{
+    line-height: 22px;
+    word-spacing: 6px;
+    word-wrap: break-word;
+}
 
