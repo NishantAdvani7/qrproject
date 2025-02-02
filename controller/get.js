@@ -1,0 +1,26 @@
+let qr=require("qrcode");
+let home=(_,res)=>{
+    res.render("index");
+}
+
+let feedback=(_,res)=>{
+    res.render("feedback")
+}
+
+let login=(_,res)=>{
+    res.render("login")
+}
+
+let signUp=(_,res)=>{
+    res.render("signUp")
+}
+
+let qrcode=(req,res)=>{
+    res.render("qrcode")
+}
+
+let aboutUs=(_,res)=>{
+    res.render("aboutUs");
+}
+
+module.exports={home,feedback,login,signUp,qrcode,aboutUs}
