@@ -94,6 +94,7 @@ a{
  }
 #backgroundImage{
     display: flex;
+    margin-left: 30px;
 }
  #homeImage{
     width: 65%;
@@ -155,5 +156,5 @@ a{
     padding: 10px;
     position:absolute;
     top: 65%;
-    left: 13%;
+    left: 15%;
  }
