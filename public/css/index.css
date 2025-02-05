@@ -148,7 +148,7 @@ a{
  #genrateButton{
     display: flex;
     justify-content: space-between;
-    margin-top: -20vh;
+    margin-top: -16vh;
     margin-left: 14vw;
  }
  #qrGenrate{
