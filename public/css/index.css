@@ -145,14 +145,15 @@ a{
     top: 35vh;
     right: 13vw;
  }
- #genrateButton{
+ /* #genrateButton{
     display: flex;
     justify-content: space-between;
-    margin-top: -16vh;
-    margin-left: 14vw;
- }
+ } */
  #qrGenrate{
     width: 10vw;
     border-radius: 20px;
     padding: 10px;
+    position:absolute;
+    top: 65%;
+    left: 13%;
  }
