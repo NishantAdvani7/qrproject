@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/otp.css"/>
+    <title>OTP Verification</title>
+</head>
+<body>
+    <div class="container">
+        <img src="../otpVerification.png" alt="OTP Verification Image">
+        <h2>OTP Verification</h2>
+        <p>Enter the OTP sent to your email</p>
+        <div class="otp-input">
+            <input type="number" maxlength="1" class="check" />
+            <input type="number" maxlength="1" class="check"/>
+            <input type="number" maxlength="1" class="check"/>
+            <input type="number" maxlength="1" class="check"/>
+            <input type="number" maxlength="1" class="check"/>
+        </div>
+        <br>
+        <button id="clicked">Verify OTP</button>
+        <br/>
+        <p>Did not get otp? <a href="#" style="color:white;">Resend</a></p>
+    </div>
+
+    <script>
+        let otp="<%= btoa(otp) %>";
+        let username="<%= btoa(username) %>"
+        let password="<%= btoa(password) %>"
+        let email="<%= btoa(email) %>"
+        localStorage.setItem("super",otp);
+        localStorage.setItem("super1",username);
+        localStorage.setItem("super2",password);
+        localStorage.setItem("super3",email);
+
+        let clicked=document.getElementById("clicked").addEventListener("click",async(e)=>{
+            e.preventDefault();
+            let check=document.getElementsByClassName("check");
+            let store=Array.from(check).map((n)=>{
+                return n.value;
+            })
+            let getStorage=localStorage.getItem("super");
+            if(store.join("")==atob(getStorage)){
+                window.location.href="/";
+                localStorage.removeItem("super");
+            }else{
+                alert("otp is wrong please enetr the valid otp and reenter the email");
+                localStorage.removeItem("super");
+                location.href("/signUp")
+            }
+            
+        })
+    </script>
+</body>
+</html>
