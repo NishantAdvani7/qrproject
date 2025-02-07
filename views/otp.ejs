@@ -3,29 +3,69 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../css/otp.css"/>
     <title>OTP Verification</title>
+    <style>
+        body {
+            background-color: black;
+            color: white;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: #222;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+        }
+        input {
+            width: 100%;
+            max-width: 200px;
+            height: 40px;
+            background-color: black;
+            color: white;
+            border: 1px solid white;
+            font-size: 18px;
+            text-align: center;
+            margin: 10px 0;
+        }
+        button {
+            background-color: white;
+            color: black;
+            border: none;
+            padding: 10px 20px;
+            font-size: 18px;
+            cursor: pointer;
+            margin-top: 10px;
+            border-radius: 5px;
+        }
+        button:hover {
+            background-color: gray;
+        }
+        img {
+            width: 20vw;
+            margin-bottom: 10px;
+        }
+    </style>
 </head>
 <body>
     <div class="container">
         <img src="../otpVerification.png" alt="OTP Verification Image">
         <h2>OTP Verification</h2>
-        <p>Enter the OTP sent to your email or check spam</p>
-        <div class="otp-input">
-            <input type="number" maxlength="1" class="check" />
-            <input type="number" maxlength="1" class="check"/>
-            <input type="number" maxlength="1" class="check"/>
-            <input type="number" maxlength="1" class="check"/>
-            <input type="number" maxlength="1" class="check"/>
-        </div>
+        <p>Enter the OTP sent to your email</p>
+        <input type="text" maxlength="5" placeholder="Enter OTP" id="check"  />
         <br>
         <button id="clicked">Verify OTP</button>
         <br/>
-        <p>Did not get otp? <a href="#" style="color:white;">Resend</a></p>
+        <p>Did not get otp? <a href="#" style="color: white;">Resend</a></p>
     </div>
 
     <script>
-        let otp="<%= btoa(otp) %>";
+        let otp="<%= btoa(otp) %>"
         let username="<%= btoa(username) %>"
         let password="<%= btoa(password) %>"
         let email="<%= btoa(email) %>"
@@ -36,18 +76,15 @@
 
         let clicked=document.getElementById("clicked").addEventListener("click",async(e)=>{
             e.preventDefault();
-            let check=document.getElementsByClassName("check");
-            let store=Array.from(check).map((n)=>{
-                return n.value;
-            })
+            let check=document.getElementById("check").value;
             let getStorage=localStorage.getItem("super");
-            if(store.join("")==atob(getStorage)){
+            if(check==atob(getStorage)){
                 window.location.href="/";
                 localStorage.removeItem("super");
             }else{
-                alert("otp is wrong please enetr the valid otp and reenter the email");
+                alert("otp is wrong please enter the valid otp and reenter the email");
                 localStorage.removeItem("super");
-                location.href("/signUp")
+                
             }
             
         })
