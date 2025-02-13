@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../css/qrcode.css"/>
+  <title>Step Website</title>
+</head>
+<body>
+  <div class="container">
+    <h1>Step-by-Step Website</h1>
+
+    <div class="step">
+        <form action="/generate" method="post">
+            <p><strong>Step 1:</strong> Write your company name below:</p>
+            <label for="company-name">Company Name:</label>
+            <input type="text" id="company-name"  name="company" placeholder="Enter your company name here">
+            </div>
+
+            <div class="step">
+            <p><strong>Step 2:</strong> To generate a QR code, click on the button below:</p>
+            </div>
+
+            <div class="step">
+            <p><strong>Step 3:</strong> click on the button:</p>
+            <button type="submit">Generate QR Code</button>
+            </div>
+       </form>
+  </div>
+</body>
+</html>

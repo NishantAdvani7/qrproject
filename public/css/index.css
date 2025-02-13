@@ -1,0 +1,160 @@
+/* body{
+    margin: 0;
+    padding: 0;
+    background-color: #1a1a2e;
+    overflow: hidden;
+
+}
+a{
+    text-decoration: none;
+}
+
+#backgroundImage img{
+
+    width: 100vw;
+    height: 100vh;
+}
+#backgroundImage{
+    position: absolute;
+    z-index: -1;
+}
+.common{
+    color: white;
+}
+#main{
+    border: 1px solid white;
+    position: relative;
+    top: 22vh;
+    left: 16vw;
+    width: 68vw;
+    box-shadow: 6px 3px 5px white,-6px -3px 3px white;
+    padding-bottom: 30px;
+    border-radius: 20px;
+    overflow: hidden;
+}
+#main #nav{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+#main #nav ul{
+    display: flex;
+    margin-left: 16vw;
+}
+#main #nav ul li{
+    margin-left: 65px;
+    list-style-type: none;
+}
+
+#content{
+    display: flex;
+    padding-left: 57px;
+    position: relative;
+}
+#content p{
+   color: white;
+   font-size: 14px;
+   position: relative;
+
+}
+#content .heading{
+    font-size: 30px;
+ }
+
+ #generateButton{
+    border-radius: 20px;
+    margin-left:3vw;
+    padding: 8px 20px;
+    color: blue;
+    cursor: pointer;
+ }
+ #gif{
+    position: absolute;
+    left: 30vw;
+    top: 1vh;
+    margin-top: -10vh;
+ }
+
+#aboutcomapny{
+    line-height: 22px;
+    word-spacing: 6px;
+    word-wrap: break-word;
+}
+ */
+
+:root{
+    --textColor:#f8f8f8;
+    --backgroundcolor:#1d2024;
+}
+ body{
+    padding: 0;
+    margin: 0;
+    background-color: var(--backgroundcolor);
+    overflow: hidden;
+ }
+#backgroundImage{
+    display: flex;
+    margin-left: 30px;
+}
+ #homeImage{
+    width: 65%;
+    height: auto;
+    margin-top: 12vh;
+    position: relative;
+    right: 16vw;
+    top: 8px;
+    z-index: -1;
+ }
+ #nav{
+    display: flex;
+    justify-content: space-around;
+ }
+ p{
+    color: var(--textColor);
+    margin-top: 5.5vh;
+ }
+ #nav ul{
+    display: flex;
+ }
+ #nav ul li{
+    color: var(--textColor);
+    list-style-type: none;
+    margin-top: 20px;
+    margin-left: 50px;
+    border: 1px solid white;
+    width: 8vw;
+    text-align: center;
+    border-radius: 20px;
+    padding: 3px;
+    padding-top: 5px;
+ }
+ #nav ul li:hover{
+    color: black;
+    background-color: #f8f8f8;
+ }
+ #heading{
+    color: var(--textColor);
+    position: relative;
+    top: 20vh;
+    left:14vw;
+    white-space: nowrap;
+    font-size: 3vw;
+ }
+ #aboutComany{
+    white-space: nowrap;
+    position: relative;
+    top: 35vh;
+    right: 13vw;
+ }
+ /* #genrateButton{
+    display: flex;
+    justify-content: space-between;
+ } */
+ #qrGenrate{
+    width: 10vw;
+    border-radius: 20px;
+    padding: 10px;
+    position:absolute;
+    top: 65%;
+    left: 15%;
+ }
