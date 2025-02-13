@@ -10,6 +10,7 @@ async function check() {
     });
 
     let result = await response.json();
+    console.log(result);
     document.cookie=`check=${result.check}`
 };
 
