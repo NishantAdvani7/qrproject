@@ -19,25 +19,28 @@ async function check() {
             n.style.display="none";
         })
         try{
-                let store=[];
-                for(let i=1;i<=5;i++){
-                    let ul=document.createElement("li");
-                    store.push(ul);
-                }
-                store[0].textContent="Home"
-                store[1].textContent="About"
-                store[2].textContent="Feedback"
-                store[3].textContent="Admin"
-                store[4].textContent="Sign out"
-                
-                let attribue=store.map((set)=>{
-                    set.setAttribute("class","pagess");
-                })
+               let store = [];
+                let links = ["/", "/aboutUs", "/feedback", "#", "#"];
+                let labels = ["Home", "About", "Feedback", "Admin", "Sign out"];
 
-                let pages=document.getElementById("pages");
-                let send=store.map((page)=>{
+                for (let i = 0; i < 5; i++) {
+                    let a = document.createElement("a");
+                    let li = document.createElement("li");
+
+                    li.textContent = labels[i]; 
+                    li.setAttribute("class", "pagess"); 
+
+                    a.setAttribute("href", links[i]);
+                    a.setAttribute("class", "nav-link"); 
+
+                    a.appendChild(li); 
+                    store.push(a); 
+                }
+
+                let pages = document.getElementById("pages");
+                store.forEach((page) => {
                     pages.appendChild(page);
-                })
+                });
             }catch(err){
                 console.log(err);
             }
