@@ -61,6 +61,9 @@ let data=async (req,res)=>{
             if(err){
                 console.log(err);
             }
+
+            store=jwt.sign({username,email},process.env.SECERTKEY)
+            res.json({"check":store});
            
         })
 
@@ -73,8 +76,7 @@ let data=async (req,res)=>{
         
     }
 
-    store=jwt.sign({username,email},process.env.SECERTKEY)
-    res.json({"check":store});
+    
     
     
 }
