@@ -39,7 +39,7 @@ async function check() {
                     pages.appendChild(page);
                 })
             }catch(err){
-                console.log("error data not set");
+                console.log(err);
             }
             
          } 
