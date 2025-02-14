@@ -10,40 +10,47 @@ async function check() {
     });
 
     let result = await response.json();
-    document.cookie=`check=${result.check}`
 
     if(result.success){
+        document.cookie=`check=${result.check}`
+
         let signUpLogin=document.getElementsByClassName("signUpLogin");
         let hide=[...signUpLogin].map((n)=>{
             n.style.display="none";
         })
+        try{
+                let store=[];
+                for(let i=1;i<=5;i++){
+                    let ul=document.createElement("li");
+                    store.push(ul);
+                }
+                store[0].textContent="Home"
+                store[1].textContent="About"
+                store[2].textContent="Feedback"
+                store[3].textContent="Admin"
+                store[4].textContent="Sign out"
+                
+                let attribue=store.map((set)=>{
+                    set.setAttribute("class","pagess");
+                })
 
-        let store = [];
-        for (let i = 1; i <= 5; i++) {
-            let ul = document.createElement("li");
-            store.push(ul);
+                let pages=document.getElementById("pages");
+                let send=store.map((page)=>{
+                    pages.appendChild(page);
+                })
+            }catch(err){
+                console.log("error data not set");
+            }
+            
+         } 
+    else{
+            let signUpLogin=document.getElementsByClassName("signUpLogin");
+            let hide=[...signUpLogin].map((n)=>{
+                    n.style.display="inline-block";
+            })
         }
-        store[0].textContent = "Home";
-        store[1].textContent = "About";
-        store[2].textContent = "Feedback";
-        store[3].textContent = "Admin";
-        store[4].textContent = "Sign out";
-
-        store.forEach((set) => {
-            set.setAttribute("class", "pagess");
-        });
-
-        let pages = document.getElementById("pages");
-        store.forEach((page) => {
-            pages.appendChild(page);
-        });
-    }else{
-        let signUpLogin=document.getElementsByClassName("signUpLogin");
-        let hide=[...signUpLogin].map((n)=>{
-            n.style.display="inline-block";
-        })
-    }
-};
+    
+}
 
 check();
 // window.addEventListener("load",(e)=>{
