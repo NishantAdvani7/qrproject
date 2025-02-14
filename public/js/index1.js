@@ -18,25 +18,25 @@ async function check() {
             n.style.display="none";
         })
 
-        let store=[];
-        for(let i=1;i<=5;i++){
-            let ul=document.createElement("li");
+        let store = [];
+        for (let i = 1; i <= 5; i++) {
+            let ul = document.createElement("li");
             store.push(ul);
         }
-        store[0].textContent="Home"
-        store[1].textContent="About"
-        store[2].textContent="Feedback"
-        store[3].textContent="Admin"
-        store[4].textContent="Sign out"
+        store[0].textContent = "Home";
+        store[1].textContent = "About";
+        store[2].textContent = "Feedback";
+        store[3].textContent = "Admin";
+        store[4].textContent = "Sign out";
 
-        let attribue=store.map((set)=>{
-            set.setAttribute("class","pagess");
-        })
+        store.forEach((set) => {
+            set.setAttribute("class", "pagess");
+        });
 
-        let pages=document.getElementById("pages");
-        let send=store.map((page)=>{
+        let pages = document.getElementById("pages");
+        store.forEach((page) => {
             pages.appendChild(page);
-        })
+        });
     }else{
         let signUpLogin=document.getElementsByClassName("signUpLogin");
         let hide=[...signUpLogin].map((n)=>{
