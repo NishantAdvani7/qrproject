@@ -35,6 +35,11 @@ async function check() {
                 })
 
                 let pages=document.getElementById("pages");
+            console.log(pages);
+                if (!pages) {
+                                console.error("Element with id 'pages' not found!");
+                                return; 
+                            }
                 let send=store.map((page)=>{
                     pages.appendChild(page);
                 })
