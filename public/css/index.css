@@ -158,3 +158,8 @@ a{
     top: 65%;
     left: 15%;
  }
+
+#nav #pages .pagess{
+   position:relative;
+   left:7vw;
+ }
