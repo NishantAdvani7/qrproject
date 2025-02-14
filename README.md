@@ -5,7 +5,7 @@
 <h1 align="center">Hi 👋, I'm RyomenSukuna7</h1>
 <h3 align="center">We make this for hotels</h3>
 
-- 🔭 My project website [tablelink](https://qrproject-lp9i.onrender.com)
+- 🔭 Website link -> [tablelink](https://qrproject-lp9i.onrender.com)
 
 - 🌱 We use the websites to deploy our project for free:    **render.com , freesqldatabase**
 
