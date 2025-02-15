@@ -20,7 +20,7 @@ async function check() {
         })
         try{
                let store = [];
-                let links = ["/", "#", "/feedback", "#", "#"];
+                let links = ["/", "/aboutUs", "/feedback", "#", "#"];
                 let labels = ["Home", "About", "Feedback", "Admin", "Sign out"];
 
                 for (let i = 0; i < 5; i++) {
