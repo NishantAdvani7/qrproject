@@ -6,7 +6,7 @@ let router=express.Router();
 
 router.use(express.urlencoded({extended:true}))
 
-router.get("/",home);
+router.get("/",check,home);
 router.get("/feedback",feedback)
 router.get("/login",check,login)
 router.get("/signUp",check,signUp)
