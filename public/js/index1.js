@@ -1,6 +1,18 @@
 
 async function check() {
-    let response = await fetch("/data", {
+    let response = await fetch("/", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+       
+        
+    });
+    
+
+    let result = await response.json();
+
+    let response1 = await fetch("/data", {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
@@ -9,9 +21,9 @@ async function check() {
         
     });
 
-    let result = await response.json();
+    let result1 = await response1.json();
 
-    if(result.success){
+    if(result.success || result1.success){
         document.cookie=`check=${result.check}`
 
         let signUpLogin=document.getElementsByClassName("signUpLogin");
@@ -19,7 +31,7 @@ async function check() {
             n.style.display="none";
         })
         try{
-               let store = [];
+                let store = [];
                 let links = ["/", "/aboutUs", "/feedback", "#", "#"];
                 let labels = ["Home", "About", "Feedback", "Admin", "Sign out"];
 
