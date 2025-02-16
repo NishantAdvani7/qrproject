@@ -1,6 +1,6 @@
 
 async function check() {
-    let response = await fetch("/", {
+    let response = await fetch("http://localhost:9000/data", {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
@@ -8,22 +8,10 @@ async function check() {
        
         
     });
-    
 
     let result = await response.json();
 
-    let response1 = await fetch("/data", {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-       
-        
-    });
-
-    let result1 = await response1.json();
-
-    if(result.success || result1.success){
+    if(result.success){
         document.cookie=`check=${result.check}`
 
         let signUpLogin=document.getElementsByClassName("signUpLogin");
