@@ -15,7 +15,6 @@ const checkss = (req, res, next) => {
     
     if (store) {
         valid(store)
-        res.json({"success":true)}
         res.redirect("/")
     }else{
         console.log("not vaid");
