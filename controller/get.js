@@ -29,4 +29,8 @@ let otpVerification=(req,res)=>{
     res.render("otp");
 }
 
-module.exports={home,feedback,login,signUp,qrcode,aboutUs,otpVerification}
+let admin=(_,res)=>{
+    res.render("admin");
+}
+
+module.exports={home,feedback,login,signUp,qrcode,aboutUs,otpVerification,admin}
