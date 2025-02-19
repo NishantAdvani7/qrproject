@@ -1,5 +1,5 @@
 let express=require("express");
-let {home,feedback,login,qrcode,signUp,aboutUs,otpVerification,admin}=require("../controller/get");
+let {home,feedback,login,qrcode,signUp,aboutUs,otpVerification,admin,inputUser}=require("../controller/get");
 let check=require("../middleware/check.js");
 
 
@@ -15,5 +15,6 @@ router.get("/qrcode",qrcode)
 router.get("/aboutUs",aboutUs);
 router.get("/otpVerification",otpVerification)
 router.get("/admin",admin)
+router.get("/inputUser",inputUser)
 
 module.exports=router
