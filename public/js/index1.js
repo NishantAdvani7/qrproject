@@ -9,10 +9,12 @@ async function check() {
         
     });
 
-    let result = await response.json();
 
-    if(result.success){
-        document.cookie=`check=${result.check}`
+    let result = await response.json();
+    document.cookie=`check=${result.check}`
+    let data=document.cookie.split("=")[1];
+
+    if(data){
 
         let signUpLogin=document.getElementsByClassName("signUpLogin");
         let hide=[...signUpLogin].map((n)=>{
@@ -20,7 +22,7 @@ async function check() {
         })
         try{
                 let store = [];
-                let links = ["/", "/aboutUs", "/feedback", "#", "#"];
+                let links = ["/", "/aboutUs", "/feedback", "/admin", "#"];
                 let labels = ["Home", "About", "Feedback", "Admin", "Sign out"];
 
                 for (let i = 0; i < 5; i++) {
