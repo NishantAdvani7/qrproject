@@ -33,4 +33,8 @@ let admin=(_,res)=>{
     res.render("admin");
 }
 
-module.exports={home,feedback,login,signUp,qrcode,aboutUs,otpVerification,admin}
+let inputUser=(_,res)=>{
+    res.render("inputUser");
+}
+
+module.exports={home,feedback,login,signUp,qrcode,aboutUs,otpVerification,admin,inputUser}
