@@ -81,4 +81,21 @@ let data=async (req,res)=>{
     
 }
 
-module.exports={qrCode,signUpData,data}
+let sendData=(req,res)=>{
+    try{
+        let {email,password}=req.body;
+        conn.query(`select * from userinfo where email=? and password=?`,[email,password],(err,result)=>{
+            if(err) console.log(err);
+            if(result.length>0){
+                res.json({"conform":true})
+            }else{
+                console.log("not found")
+            }
+        })
+    }catch(err){
+        console.log("some error is comes");
+    }
+   
+}
+
+module.exports={qrCode,signUpData,data,sendData}
