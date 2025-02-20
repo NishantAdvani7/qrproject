@@ -1,0 +1,85 @@
+
+:root{
+    --textColor:#f8f8f8;
+    --backgroundcolor:#1d2024;
+}
+ body{
+    padding: 0;
+    margin: 0;
+    background-color: var(--backgroundcolor);
+    overflow: hidden;
+ }
+#backgroundImage{
+    display: flex;
+    margin-left: 30px;
+}
+ #homeImage{
+    width: 65%;
+    height: auto;
+    margin-top: 12vh;
+    position: relative;
+    right: 16vw;
+    top: 8px;
+    z-index: -1;
+ }
+ #nav{
+    display: flex;
+    justify-content: space-around;
+ }
+ p{
+    color: var(--textColor);
+    margin-top: 5.5vh;
+ }
+ #nav ul{
+    display: flex;
+ }
+ #nav ul li{
+    color: var(--textColor);
+    list-style-type: none;
+    margin-top: 20px;
+    margin-left: 50px;
+    border: 1px solid white;
+    width: 8vw;
+    text-align: center;
+    border-radius: 20px;
+    padding: 3px;
+    padding-top: 5px;
+ }
+ #nav ul li:hover{
+    color: black;
+    background-color: #f8f8f8;
+ }
+ #heading{
+    color: var(--textColor);
+    position: relative;
+    top: 20vh;
+    left:14vw;
+    white-space: nowrap;
+    font-size: 3vw;
+ }
+ #aboutComany{
+    white-space: nowrap;
+    position: relative;
+    top: 35vh;
+    right: 13vw;
+ }
+ /* #genrateButton{
+    display: flex;
+    justify-content: space-between;
+ } */
+ #qrGenrate{
+    width: 10vw;
+    border-radius: 20px;
+    padding: 10px;
+    position:absolute;
+    top: 65%;
+    left: 15%;
+ }
+
+ #nav #pages .pagess{
+   position:relative;
+   left:7vw;
+ }
+ a{
+   text-decoration:none;
+ }
