@@ -2,7 +2,7 @@ let jwt=require("jsonwebtoken");
 require("dotenv").config();
 
 let valid=(check)=>{
-    let data=jwt.verify(check,"hello");
+    let data=jwt.verify(check,process.env.SECERTKEY);
     if(data){
         console.log("valid");
     }
