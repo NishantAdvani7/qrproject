@@ -13,9 +13,8 @@ const checkss = (req, res, next) => {
     let store = req.cookies?.check;
     let yo=store??"not valid";
     
-    if (store) {
-        valid(store)
-        res.redirect("/")
+    if (!store) {
+        res.redirect("/signUp")
     }else{
         console.log("not vaid");
     }
