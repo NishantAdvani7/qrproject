@@ -47,7 +47,7 @@ let signUpData=(req,res)=>{
 }
 
 
-let store;
+
 let name,userEmail,userPassword;
 let check=false;
 
@@ -65,10 +65,8 @@ let data=async (req,res)=>{
             email:userEmail,
             password:userPassword
         })
-
-        await data.save();
-
         check=true;
+        await data.save();
 
         
 
@@ -80,7 +78,7 @@ let data=async (req,res)=>{
     }
 
     if(check){
-        store=jwt.sign({username,email},process.env.SECERTKEY)
+        let store=jwt.sign({username,email},process.env.SECERTKEY)
         res.json({"check":store,"success":true});
     }
 
