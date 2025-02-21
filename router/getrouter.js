@@ -15,7 +15,7 @@ router.get("/signUp",signUp)
 router.get("/qrcode",qrcode)
 router.get("/aboutUs",check,aboutUs);
 router.get("/otpVerification",otpVerification)
-router.get("/admin",check,admin)
+router.get("/admin",admin)//check
 router.get("/inputUser",check,inputUser)
 
 module.exports=router
