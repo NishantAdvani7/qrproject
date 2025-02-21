@@ -38,4 +38,8 @@ let inputUser=(_,res)=>{
     res.render("inputUser");
 }
 
-module.exports={home,feedback,login,signUp,qrcode,aboutUs,otpVerification,admin,inputUser}
+let addItem=(_,res)=>{
+    res.render("addItem");
+}
+
+module.exports={home,feedback,login,signUp,qrcode,aboutUs,otpVerification,admin,inputUser,addItem}
