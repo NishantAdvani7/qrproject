@@ -1,5 +1,5 @@
-  document.getElementById('editSignup').style.display = 'block';
-  document.getElementById('overlay').style.display = 'block';
+  //document.getElementById('editSignup').style.display = 'block';
+  //document.getElementById('overlay').style.display = 'block';
 
 
 let send=document.getElementById("send").addEventListener("click", async(e)=>{
@@ -21,7 +21,6 @@ let send=document.getElementById("send").addEventListener("click", async(e)=>{
         })
 
         let res=await dataSend.json();
-        console.log(res)
         if(res.conform){
             document.getElementById("editSignup").style.display="none";
             document.getElementById('overlay').style.display = "none";
