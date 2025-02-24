@@ -82,7 +82,7 @@ let data=async (req,res)=>{
     }
 
     if(check){
-        let store=jwt.sign({name,userEmail},"hello")
+        let store=jwt.sign({name,userEmail},process.env.SECERTKEY)
         res.json({"check":store,"success":true});
     }
 
