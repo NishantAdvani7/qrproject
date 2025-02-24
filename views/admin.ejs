@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/admin.css"/>
+    <title>Admin Dashboard</title>
+</head>
+<body>
+    <div class="sidebar">
+        <h2>Admin Panel</h2>
+        <br/>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/aboutUs">About Us</a></li>
+            <li><a href="/feedback">Feedback</a></li>
+            <li><a href="#">Admin</a></li>
+            <li><a href="/inputUser">Put User Details</a></li>
+            <br/><br/><br/><br/><br/><br/><br/><br/><br/><br/>
+            <li><a href="#">Sign out</a></li>
+        </ul>
+    </div>
+    
+    <div class="main-content">
+        <h2>Admin Dashboard</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>password</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="empInfo">
+                <!-- <tr>
+                    <td>John Doe</td>
+                    <td>john@example.com</td>
+                    <td>12345</td>
+                    <td>
+                        <button class="btn edit" onclick="showEditPopup()">Edit</button>
+                        <button class="btn delete" onclick="showDeletePopup()">Delete</button>
+                    </td>
+                </tr> -->
+            </tbody>
+        </table>
+    </div>
+
+    <div class="overlay" id="overlay" onclick="closePopup()"></div>
+    
+    <div class="popup" id="editPopup">
+        <h3>Edit User</h3>
+        <input type="text" placeholder="Name" id="Name"><br>
+        <input type="email" placeholder="Email" id="Email"><br>
+        <input type="password" placeholder="Password" id="Password"><br>
+        <input type="email" placeholder="employee email you want to update" id="Email1"><br>
+        <button class="send-btn" id="sendBtn">Send</button>
+        <button class="close-btn" onclick="closePopup()">Close</button>
+    </div>
+    
+    <div class="popup" id="deletePopup">
+        <h3>Delete User</h3>
+        <input type="text" placeholder="Enter ID to Delete"><br>
+        <button class="send-btn" onclick="closePopup()">Confirm</button>
+        <button class="close-btn" onclick="closePopup()">Close</button>
+    </div>
+
+
+    <div class="popup" id="editSignup">
+        <h3>Login For Admin</h3>
+        <input type="email" placeholder="Email" id="email" required><br>
+        <input type="password" placeholder="Password" id="password" required><br>
+        <input type="text" placeholder="Hotel name" id="hotel" required><br>
+        <button class="send-btn" id="send">Send</button>
+    </div>
+    
+    <script src="../js/admin.js"></script>
+</body>
+</html>
