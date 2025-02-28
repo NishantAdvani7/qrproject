@@ -179,7 +179,22 @@ let loginUser=async(req,res)=>{
     
 }
 
+let emailDelete=async(req,res)=>{
+    try{
+        let {emailDelete}=req.body;
+        let deleted=await model.updateOne(
+            {"employees.empemail":emailDelete},
+            {$pull:{employees:{empemail:emailDelete}}}
+        )
+        res.json({delete:true});
+    }catch(err){
+        console.log(err)
+    }
+    
+
+}
 
 
 
-module.exports={qrCode,signUpData,data,sendData,empDetails,updatedata,loginUser}
+
+module.exports={qrCode,signUpData,data,sendData,empDetails,updatedata,loginUser,emailDelete}
