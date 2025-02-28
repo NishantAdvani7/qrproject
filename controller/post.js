@@ -161,7 +161,25 @@ let updatedata=async(req,res)=>{
     }
 }
 
+let loginUser=async(req,res)=>{
+    try{
+        let {email,pass}=req.body;
+    
+        let check=await model.find({email,password:pass});
+        
+        if(check){
+            let {hotel}=check;
+            let store=jwt.sign({email,hotel},"hello7");
+            res.json({conform:true,checked:store,change:"/"});
+        }
+    }catch(err){
+        console.log("cannot set header");
+    }
+    
+    
+}
 
 
 
-module.exports={qrCode,signUpData,data,sendData,empDetails,updatedata}
+
+module.exports={qrCode,signUpData,data,sendData,empDetails,updatedata,loginUser}
