@@ -167,7 +167,7 @@ let loginUser=async(req,res)=>{
     
         let check=await model.find({email,password:pass});
         
-        if(check){
+        if(check.length>0){
             let {hotel}=check;
             let store=jwt.sign({email,hotel},"hello7");
             res.json({conform:true,checked:store,change:"/"});
