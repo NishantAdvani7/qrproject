@@ -38,4 +38,16 @@ let inputUser=(_,res)=>{
     res.render("inputUser");
 }
 
-module.exports={home,feedback,login,signUp,qrcode,aboutUs,otpVerification,admin,inputUser}
+let signOut=(req,res)=>{
+    if(req.cookies?.check){
+        res.clearCookie("check")
+        res.redirect("/");
+        res.end();
+    }else{
+        console.log("cookie not delete");
+        res.redirect("/");
+        res.end();
+    }
+}
+
+module.exports={home,feedback,login,signUp,qrcode,aboutUs,otpVerification,admin,inputUser,signOut}
