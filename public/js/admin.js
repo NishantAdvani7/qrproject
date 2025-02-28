@@ -81,3 +81,22 @@ let sendBtn=document.getElementById("sendBtn").addEventListener("click",async(e)
     })
 })
 
+let deleteBtn=document.getElementById("deleteBtn").addEventListener("click",async(e)=>{
+    e.preventDefault();
+
+    let emailDelete=document.getElementById("emailDelete").value;
+
+    let deleteEmp=await fetch("/deleteEmp",{
+        method:"post",
+        headers:{
+            "Content-Type":"application/json"
+        },
+        body:JSON.stringify({emailDelete})
+    })
+    let empDelete=await deleteEmp.json();
+    if(empDelete.delete){
+        alert("deleted successfully")
+        location.reload();
+    }
+})
+
