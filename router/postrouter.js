@@ -1,5 +1,5 @@
 let express=require("express");
-let {qrCode,signUpData,data,sendData,empDetails,updatedata,loginUser,emailDelete,checkEmail,checkingOtp,changePass}=require("../controller/post");
+let {qrCode,signUpData,data,sendData,empDetails,updatedata,loginUser,emailDelete,checkEmail,checkingOtp,changePass,conform}=require("../controller/post");
 let cookieParser=require("cookie-parser");
 let cors=require("cors");
 
@@ -20,5 +20,6 @@ router.post("/deleteEmp",emailDelete)
 router.post("/checkEmail",checkEmail)
 router.post("/checkingOtp",checkingOtp)
 router.post("/changePass",changePass)
+router.post("/conform",conform)
 
 module.exports=router
