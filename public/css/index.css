@@ -79,6 +79,7 @@
  #nav #pages .pagess{
    position:relative;
    left:7vw;
+   display:none;
  }
  a{
    text-decoration:none;
