@@ -248,5 +248,11 @@ let changePass=async(req,res)=>{
    
 }
 
+const conform = (req, res) => {
 
-module.exports={qrCode,signUpData,data,sendData,empDetails,updatedata,loginUser,emailDelete,checkEmail,checkingOtp,changePass}
+    if (req.cookies?.check) {
+        return res.json({ conform: true });
+    } 
+};
+
+module.exports={qrCode,signUpData,data,sendData,empDetails,updatedata,loginUser,emailDelete,checkEmail,checkingOtp,changePass,conform}
