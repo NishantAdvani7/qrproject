@@ -16,6 +16,27 @@ async function check() {
  } 
 
 check();
+
+(async()=>{
+    let checking=await fetch("/conform",{
+        method:"post",
+        headers:{
+            "Content-Type":"application/json"
+        }
+    });
+    let result=await checking.json();
+    if(result.conform){
+        let pagess=document.getElementsByClassName("pagess");
+        let copy=[...pagess].map((n)=>{
+            n.style.display="block"
+        })
+
+        let hidden=document.getElementsByClassName("hidden");
+        let copy1=[...hidden].map((n)=>{
+            n.style.display="none"
+        })
+    }
+})();
 // window.addEventListener("load",(e)=>{
 //     localStorage.removeItem("run")
 // })
