@@ -57,9 +57,8 @@ let data=async (req,res)=>{
             password:userPassword
         })
 
-        check=true;
-
         await data.save();
+        check=true;
 
         
 
