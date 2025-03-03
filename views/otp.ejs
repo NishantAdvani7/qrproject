@@ -33,7 +33,7 @@
             let check=document.getElementById("check").value;
             let getStorage=localStorage.getItem("super");
             if(check==atob(getStorage)){
-                window.location.href="/";
+       
                 localStorage.removeItem("super");
                 let data=await fetch("/data",{
                     method:"post",
@@ -43,6 +43,7 @@
                     body:JSON.stringify({username,password,email}),
                     
                 });
+                  window.location.href="/";
 
             }else{
                 alert("otp is wrong please enter the valid otp and reenter the email");
