@@ -16,7 +16,7 @@ const EmployeeSchema = new mongoose.Schema({
     }
 });
 
-let schema=new mogoose.Schema({
+let schema=new mongoose.Schema({
     hotel:{
         type:String,
         required:true,
