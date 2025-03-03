@@ -50,6 +50,8 @@ let data=async (req,res)=>{
         userEmail=atob(email);
         userPassword=atob(password);
 
+        check=true;
+
 
         let data=new model({
             hotel:name,
@@ -58,7 +60,7 @@ let data=async (req,res)=>{
         })
 
         await data.save();
-        check=true;
+        
 
         
 
