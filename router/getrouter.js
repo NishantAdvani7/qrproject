@@ -19,7 +19,7 @@ router.get("/signOut",signOut)
 router.get("/forgotPass",forgotPass)
 router.get("/otpNewPass",otpNewPass)
 router.get("/setNewPass",setNewPass)
-router.get("/qrcode",qrCode)
+router.get("/qrcode",check,qrCode)
 
 
 module.exports=router
