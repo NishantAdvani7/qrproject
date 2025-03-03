@@ -37,6 +37,6 @@ let schema=new mongoose.Schema({
     }
 })
 
-let model=mongoose.models.userInfo || mogoose.model("userInfo",schema);
+let model=mongoose.models.userInfo || mongoose.model("userInfo",schema);
 
 module.exports=model;
