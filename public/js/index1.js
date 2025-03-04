@@ -39,6 +39,10 @@ check();
         })
     }
 })();
+
+function toggleDrawer() {
+    document.getElementById('drawer').classList.toggle('open');
+}
 // window.addEventListener("load",(e)=>{
 //     localStorage.removeItem("run")
 // })
