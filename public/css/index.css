@@ -86,3 +86,108 @@
  a{
    text-decoration:none;
  }
+
+
+ .toggle-btn{
+   display: none;
+ }
+
+ .drawer {
+   position: fixed;
+   top: 0;
+   left: -100%;
+   width: 250px;
+   height: 100%;
+   background-color: #333;
+   color: white;
+   padding: 20px;
+   transition: left 0.7s ease-in-out;
+   box-shadow: 2px 0 5px rgba(0, 0, 0, 0.2);
+   
+}
+.drawer.open {
+   left: 0;
+}
+.toggle-btn {
+   position: absolute;
+   top: 20px;
+   left: 20px;
+   background-color: rgba(0,0,0,0.1);
+   color: white;
+   border: none;
+   padding: 10px 15px;
+   cursor: pointer;
+   font-size: 20px;
+}
+.close-btn {
+   position: absolute;
+   top: 10px;
+   right: 10px;
+   background: none;
+   border: none;
+   color: white;
+   font-size: 20px;
+   cursor: pointer;
+}
+
+
+@media screen and (max-width: 768px) {
+  
+
+   body{
+      overflow:hidden;
+   }
+   
+   .nav-link{
+      display: none;
+   }
+   
+   #heading {
+       font-size: 5vw;
+       position: absolute;
+       
+   }
+   
+   #aboutComany {
+      content: "hello";
+       font-size: 0.9rem;
+       position: relative;
+       top: 22vh;
+       left: 30px;
+       word-wrap: break-word;
+       hyphens: auto;
+   }
+   
+   #homeImage {
+       display: none;
+   }
+   
+   #qrGenrate {
+       width: 50%;
+       padding: 12px;
+       position: absolute;
+       top: 52vh;
+   }
+
+   .toggle-btn{
+      display: block;
+    }
+
+    .nav-link1{
+      display: block;
+    }
+
+    #pages1 {
+      position:relative;
+      left:7vw;
+    }
+    #pages1 li{
+      margin-top: 40px;
+      font-size: 20px;
+      color: white;
+    }
+
+    #drawer{
+      margin-top: 20px;
+    }
+}
