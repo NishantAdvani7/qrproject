@@ -14,7 +14,20 @@ async function check() {
 
     let result = await response.json();
     document.cookie=`check=${result.check}`
-     let checking=await fetch("/conform",{
+    localStorage.setItem("checkss",1);
+
+    let checkss=localStorage.getItem("checkss");
+    if(checkss==1){
+        location.reload();
+        localStorage.setItem("checkss",2);
+    }
+            
+ } 
+
+check();
+
+(async()=>{
+    let checking=await fetch("/conform",{
         method:"post",
         headers:{
             "Content-Type":"application/json"
@@ -32,16 +45,13 @@ async function check() {
             n.style.display="none"
         })
     }
-            
- } 
-
-check();
-
-
+})();
 
 function toggleDrawer() {
     document.getElementById('drawer').classList.toggle('open');
 }
+
+
 // window.addEventListener("load",(e)=>{
 //     localStorage.removeItem("run")
 // })
