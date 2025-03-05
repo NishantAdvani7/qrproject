@@ -18,10 +18,9 @@ async function check() {
 
     let checkss=localStorage.getItem("checkss");
     if(checkss==1){
-        location.reload();
         localStorage.removeItem("checkss");
+        location.reload();
     }
-    window.stop();
             
  } 
 
