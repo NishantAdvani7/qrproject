@@ -1,6 +1,7 @@
 localStorage.removeItem("check3");
 localStorage.removeItem("check1")
 localStorage.removeItem("check2")
+localStorage.removeItem("reloaded");
 let username=document.getElementById("username");
 let password=document.getElementById("password");
 
