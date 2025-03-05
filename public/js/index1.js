@@ -19,9 +19,6 @@ async function check() {
        location.reload(); 
   } 
 
-    setTimeout(()=>{
-        localStorage.removeItem("reloaded");
-    },9000);
 
 
             
