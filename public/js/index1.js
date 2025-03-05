@@ -20,6 +20,7 @@ async function check() {
     if(checkss==1){
         location.reload();
         localStorage.removeItem("checkss");
+        return;
     }
             
  } 
