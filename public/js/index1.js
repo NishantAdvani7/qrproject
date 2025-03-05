@@ -14,11 +14,11 @@ async function check() {
 
     let result = await response.json();
     document.cookie=`check=${result.check}`
-    if (!localStorage.getItem("reloaded")) {
+    if (localStorage.getItem("reloaded")!="true") {
        localStorage.setItem("reloaded", "true");
        location.reload(); 
   }
-   localStorage.removeItem("reloaded"); // Reset flag
+   localStorage.removeItem("reloaded"); 
 
 
             
