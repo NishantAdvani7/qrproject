@@ -14,6 +14,7 @@ async function check() {
 
     let result = await response.json();
     document.cookie=`check=${result.check}`
+    location.reload();
             
  } 
 
