@@ -17,8 +17,7 @@ async function check() {
     if (localStorage.getItem("reloaded")!="true") {
        localStorage.setItem("reloaded", "true");
        location.reload(); 
-  }
-   localStorage.removeItem("reloaded"); 
+  } 
 
 
             
@@ -27,6 +26,7 @@ async function check() {
 check();
 
 (async()=>{
+    localStorage.removeItem("reloaded");
     let checking=await fetch("/conform",{
         method:"post",
         headers:{
