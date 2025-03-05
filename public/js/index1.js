@@ -14,10 +14,14 @@ async function check() {
 
     let result = await response.json();
     document.cookie=`check=${result.check}`
-    if (localStorage.getItem("reloaded")!="true") {
+    if (localStorage.getItem("reloaded")!=="true") {
        localStorage.setItem("reloaded", "true");
        location.reload(); 
   } 
+
+    setTimeout(()=>{
+        localStorage.removeItem("reloaded");
+    },9000);
 
 
             
@@ -26,7 +30,6 @@ async function check() {
 check();
 
 (async()=>{
-    localStorage.removeItem("reloaded");
     let checking=await fetch("/conform",{
         method:"post",
         headers:{
