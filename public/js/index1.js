@@ -14,14 +14,7 @@ async function check() {
 
     let result = await response.json();
     document.cookie=`check=${result.check}`
-    location.reload();
-            
- } 
-
-check();
-
-(async()=>{
-    let checking=await fetch("/conform",{
+     let checking=await fetch("/conform",{
         method:"post",
         headers:{
             "Content-Type":"application/json"
@@ -39,7 +32,12 @@ check();
             n.style.display="none"
         })
     }
-})();
+            
+ } 
+
+check();
+
+
 
 function toggleDrawer() {
     document.getElementById('drawer').classList.toggle('open');
