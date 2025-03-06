@@ -25,7 +25,7 @@ function generateTable() {
     }
 }
 
- document.querySelector('.submit-btn').addEventListener('click', submitData(e)=>{
+ document.querySelector('.submit-btn').addEventListener('click', async (e)=>{
 
       e.preventDefault();
     let rows = document.querySelectorAll("#table-body tr");
