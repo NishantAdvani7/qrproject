@@ -28,6 +28,7 @@ let btn1=document.getElementById("btn1").addEventListener("click",async (e)=>{
     let names=document.getElementsByClassName("name");
     let emails=document.getElementsByClassName("email");
     let pass=document.getElementsByClassName("pass");
+
     let extraInput=document.getElementById("extraInput").value;
     let go=[...names].map((datas,index) => {
 
@@ -36,26 +37,56 @@ let btn1=document.getElementById("btn1").addEventListener("click",async (e)=>{
             email:emails[index].value,
             password:pass[index].value
         })
+
+
         
     });
 
-    try{
-        let send=await fetch("/empDetails",{
-            method:"post",
-            headers:{
-                "Content-Type":"application/json"
-            },
-            body:JSON.stringify({data,extraInput})
-        })
+    let checkedName=false;
+    let checkedEmail=false;
+    let checkedPass=false;
 
-        let userShow=send.json();
-        if(userShow.message){
-            alert("your employee data is set");
+    let store=data.map((check)=>{
+        if(check.name.trim().length==0){
+            checkedName=true
         }
+        else if(check.email.trim().length==0){
+            checkedEmail=true
+        }
+        else if(check.password.trim().length==0){
+            checkedPass=true
+        }
+    })
 
-
-    }catch(err){
-        console.log("data not send")
+    if(checkedName){
+        alert("please fill the name")
+    }
+    else if(checkedEmail){
+        alert("please fill up the email")
+    }
+    else if(checkedPass){
+        alert("please enter the password")
+    }
+    else{
+        try{
+            let send=await fetch("/empDetails",{
+                method:"post",
+                headers:{
+                    "Content-Type":"application/json"
+                },
+                body:JSON.stringify({data,extraInput})
+            })
+    
+            let userShow=send.json();
+            alert("Employee is added")
+            const container = document.getElementById("inputContainer");
+            container.innerHTML = ""; 
+            const num = document.getElementById("numInput").value="";
+    
+    
+        }catch(err){
+            console.log("data not send")
+        }
     }
 
 
