@@ -1,6 +1,6 @@
 
 document.addEventListener('DOMContentLoaded', () => {
-    document.querySelector('.submit-btn').addEventListener('click', submitData);
+    document.querySelector('.submit-btn').addEventListener('click', submitData(e));
 });
 
 function generateTable() {
@@ -25,7 +25,8 @@ function generateTable() {
     }
 }
 
-async function submitData() {
+async function submitData(e) {
+    e.preventDefault();
     let rows = document.querySelectorAll("#table-body tr");
     let dataArray = [];
 
