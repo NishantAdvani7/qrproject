@@ -16,6 +16,21 @@ const EmployeeSchema = new mongoose.Schema({
     }
 });
 
+const ItemSchema = new mongoose.Schame({
+    categories: {
+        type: String,
+    },
+    subcategories: {
+        type: String,
+    },
+    itemName: {
+        type: String,
+    },
+    itemPrice: {
+        type: Number,
+    }
+});
+
 let schema=new mongoose.Schema({
     hotel:{
         type:String,
@@ -34,6 +49,10 @@ let schema=new mongoose.Schema({
     employees: {
         type: [EmployeeSchema], 
         default: []  
+    },
+    item: {
+        type: [ItemSchema],
+        default: []
     }
 })
 
