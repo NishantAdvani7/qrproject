@@ -300,4 +300,19 @@ try {
 }
 }
 
-module.exports={signUpData,data,sendData,empDetails,updatedata,loginUser,emailDelete,checkEmail,checkingOtp,changePass,conform,check5,generate}
+let empDataInfo=async(req,res)=>{
+    try{
+
+        let {id}=req.body;
+        
+        let empData=await model.findOne({"employees._id":id}, { "employees.$": 1 })
+
+
+        res.json({"empInfo":empData.employees});
+
+    }catch(err){
+        console.log("data nor send")
+    }
+}
+
+module.exports={signUpData,data,sendData,empDetails,updatedata,loginUser,emailDelete,checkEmail,checkingOtp,changePass,conform,check5,generate,empDataInfo}
