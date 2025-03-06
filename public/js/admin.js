@@ -8,7 +8,7 @@ window.addEventListener("keypress", (e)=> {
     }
 });
 
-(async()=>{
+let load=async()=>{
     let check3=localStorage.getItem("check3");
     let check4=check3??"empty";
     if(check4=="empty"){
@@ -60,9 +60,9 @@ window.addEventListener("keypress", (e)=> {
     }
 
    
-  })()
+}
 
-
+load();
   
 
 
@@ -123,7 +123,7 @@ let send=document.getElementById("send").addEventListener("click", async(e)=>{
         document.getElementById('overlay').style.display = 'block';
     }
     function closePopup() {
-        location.reload();
+        load();
         document.getElementById('editPopup').style.display = 'none';
         document.getElementById('deletePopup').style.display = 'none';
         document.getElementById('overlay').style.display = 'none';
