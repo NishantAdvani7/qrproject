@@ -1,7 +1,7 @@
 
-document.addEventListener('DOMContentLoaded', () => {
-    document.querySelector('.submit-btn').addEventListener('click', submitData(e));
-});
+// document.addEventListener('DOMContentLoaded', () => {
+//     document.querySelector('.submit-btn').addEventListener('click', submitData(e));
+// });
 
 function generateTable() {
     let entryCount = document.getElementById('entry-count').value.trim();
