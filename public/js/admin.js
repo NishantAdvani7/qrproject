@@ -41,6 +41,7 @@ let load=async()=>{
             }
 
             let empInfo=document.getElementById("empInfo");
+            empInfo.innerHTML=" ";
             for(let i=0;i<res.employees.length;i++){
 
                 empInfo.innerHTML+=`<tr>
