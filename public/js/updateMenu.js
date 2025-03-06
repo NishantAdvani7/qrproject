@@ -18,7 +18,7 @@ function generateTable() {
         let row = `<tr>
             <td><input type='text' class='category' placeholder='Category Name' required></td>
             <td><input type='text' class='subcategory' placeholder='Subcategory Name' required></td>
-            <td><input type='text' class='item-name' placeholder='Item Name' required></td>
+            <td><input type='text' class='item_name' placeholder='Item Name' required></td>
             <td><input type='number' class='price' placeholder='Price' min='0' step='0.01' required></td>
         </tr>`;
         tableBody.insertAdjacentHTML('beforeend', row);
@@ -57,23 +57,23 @@ async function submitData() {
 
     console.log("🚀 Final Data Sent:", JSON.stringify({ items: dataArray }));
 
-    try {
-        const response = await fetch("http://localhost:5000/submit-data", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ items: dataArray })
-        });
+    // try {
+    //     const response = await fetch("http://localhost:5000/submit-data", {
+    //         method: "POST",
+    //         headers: { "Content-Type": "application/json" },
+    //         body: JSON.stringify({ items: dataArray })
+    //     });
 
-        if (!response.ok) {
-            throw new Error(`Server error: ${response.status} - ${response.statusText}`);
-        }
+    //     if (!response.ok) {
+    //         throw new Error(`Server error: ${response.status} - ${response.statusText}`);
+    //     }
 
-        const result = await response.json();
-        console.log("✅ Server Response:", result);
+    //     const result = await response.json();
+    //     console.log("✅ Server Response:", result);
 
-        alert("✅ Data saved successfully!");
-    } catch (error) {
-        console.error("❌ Fetch Error:", error);
-        alert("❌ Failed to save data! Check console for details.");
-    }
+    //     alert("✅ Data saved successfully!");
+    // } catch (error) {
+    //     console.error("❌ Fetch Error:", error);
+    //     alert("❌ Failed to save data! Check console for details.");
+    // }
 }
