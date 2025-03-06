@@ -6,7 +6,18 @@ window.addEventListener("keypress", (e)=> {
 
         location.reload();
     }
+
+    
 });
+
+window.addEventListener("keydown", function(e) {
+    if (e.key === "F5") {
+        e.preventDefault(); 
+    } else if ((e.ctrlKey || e.metaKey) && e.key === "r") {
+        e.preventDefault(); 
+    }
+});
+
 
 let load=async()=>{
     let check3=localStorage.getItem("check3");
@@ -49,8 +60,8 @@ let load=async()=>{
                         <td>${res.employees[i].empemail}</td>
                         <td>${res.employees[i].emppassword}</td>
                         <td>
-                            <button class="btn edit" onclick="showEditPopup()">Edit</button>
-                            <button class="btn delete" onclick="showDeletePopup()">Delete</button>
+                            <button class="btn edit" onclick="showEditPopup('${res.employees[i]._id}')">Edit</button>
+                            <button class="btn delete" onclick="showDeletePopup('${res.employees[i]._id}')">Delete</button>
                         </td>
                     </tr>`
                 
@@ -103,8 +114,8 @@ let send=document.getElementById("send").addEventListener("click", async(e)=>{
                     <td>${res.employees[i].empemail}</td>
                     <td>${res.employees[i].emppassword}</td>
                     <td>
-                        <button class="btn edit" onclick="showEditPopup()">Edit</button>
-                        <button class="btn delete" onclick="showDeletePopup()">Delete</button>
+                        <button class="btn edit" onclick="showEditPopup('${res.employees[i]._id}')">Edit</button>
+                        <button class="btn delete" onclick="showDeletePopup('${res.employees[i]._id}')">Delete</button>
                     </td>
                 </tr>`
             
@@ -115,13 +126,51 @@ let send=document.getElementById("send").addEventListener("click", async(e)=>{
 })
 
 
-    function showEditPopup() {
+    async function showEditPopup(id) {
         document.getElementById('editPopup').style.display = 'block';
         document.getElementById('overlay').style.display = 'block';
+
+        let userData=await fetch("/empDataInfo",{
+            method:"post",
+            headers:{
+                "Content-Type":"application/json"
+            },
+            body:JSON.stringify({id})
+        })
+
+
+        let empinfo=await userData.json();
+
+
+        empinfo.empInfo.map((n)=>{
+            let name=document.getElementById("Name").value=`${n.empname}`;
+            let email=document.getElementById("Email").value=`${n.empemail}`;
+            let pass=document.getElementById("Password").value=`${n.emppassword}`;
+        })
+
     }
-    function showDeletePopup() {
+    async function showDeletePopup(id) {
         document.getElementById('deletePopup').style.display = 'block';
         document.getElementById('overlay').style.display = 'block';
+
+
+        console.log(id)
+
+        let userData=await fetch("/empDataInfo",{
+            method:"post",
+            headers:{
+                "Content-Type":"application/json"
+            },
+            body:JSON.stringify({id})
+        })
+
+
+        let empinfo=await userData.json();
+
+
+        empinfo.empInfo.map((n)=>{
+            let email=document.getElementById("emailDelete").value=`${n.empemail}`;
+        })
     }
     function closePopup() {
         document.getElementById('editPopup').style.display = 'none';
@@ -148,6 +197,9 @@ let sendBtn=document.getElementById("sendBtn").addEventListener("click",async(e)
     let update=await updateData.json();
     if(update.updated){
         alert("Employee information updated");
+        document.getElementById('editPopup').style.display = 'none';
+        document.getElementById('deletePopup').style.display = 'none';
+        document.getElementById('overlay').style.display = 'none';
         load();
     }
 })
@@ -167,7 +219,10 @@ let deleteBtn=document.getElementById("deleteBtn").addEventListener("click",asyn
     let empDelete=await deleteEmp.json();
     if(empDelete.delete){
         alert("deleted successfully")
+
+        document.getElementById('editPopup').style.display = 'none';
+        document.getElementById('deletePopup').style.display = 'none';
+        document.getElementById('overlay').style.display = 'none';
         load();
     }
 })
-
