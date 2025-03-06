@@ -25,8 +25,9 @@ function generateTable() {
     }
 }
 
-async function submitData(e) {
-    e.preventDefault();
+ document.querySelector('.submit-btn').addEventListener('click', submitData(e)=>{
+
+      e.preventDefault();
     let rows = document.querySelectorAll("#table-body tr");
     let dataArray = [];
 
@@ -56,7 +57,10 @@ async function submitData(e) {
         return;
     }
 
-    console.log("🚀 Final Data Sent:", JSON.stringify({ items: dataArray }));
+     console.log("🚀 Final Data Sent:", JSON.stringify({ items: dataArray }));
+
+     
+ })
 
     // try {
     //     const response = await fetch("http://localhost:5000/submit-data", {
@@ -77,4 +81,4 @@ async function submitData(e) {
     //     console.error("❌ Fetch Error:", error);
     //     alert("❌ Failed to save data! Check console for details.");
     // }
-}
+
