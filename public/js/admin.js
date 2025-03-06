@@ -123,7 +123,6 @@ let send=document.getElementById("send").addEventListener("click", async(e)=>{
         document.getElementById('overlay').style.display = 'block';
     }
     function closePopup() {
-        load();
         document.getElementById('editPopup').style.display = 'none';
         document.getElementById('deletePopup').style.display = 'none';
         document.getElementById('overlay').style.display = 'none';
@@ -147,7 +146,8 @@ let sendBtn=document.getElementById("sendBtn").addEventListener("click",async(e)
 
     let update=await updateData.json();
     if(update.updated){
-        alert("Employee information updated")
+        alert("Employee information updated");
+        load();
     }
 })
 
@@ -166,6 +166,7 @@ let deleteBtn=document.getElementById("deleteBtn").addEventListener("click",asyn
     let empDelete=await deleteEmp.json();
     if(empDelete.delete){
         alert("deleted successfully")
+        load();
     }
 })
 
