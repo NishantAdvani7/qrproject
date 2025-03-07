@@ -146,6 +146,9 @@ let send=document.getElementById("send").addEventListener("click", async(e)=>{
             let name=document.getElementById("Name").value=`${n.empname}`;
             let email=document.getElementById("Email").value=`${n.empemail}`;
             let pass=document.getElementById("Password").value=`${n.emppassword}`;
+            let email1=document.getElementById("Email1");
+            email1.setAttribute("disabled",true);
+            email1.value=`${n.empemail}`
         })
 
     }
@@ -154,7 +157,6 @@ let send=document.getElementById("send").addEventListener("click", async(e)=>{
         document.getElementById('overlay').style.display = 'block';
 
 
-        console.log(id)
 
         let userData=await fetch("/empDataInfo",{
             method:"post",
@@ -184,14 +186,16 @@ let sendBtn=document.getElementById("sendBtn").addEventListener("click",async(e)
     let name=document.getElementById("Name").value;
     let email=document.getElementById("Email").value;
     let pass=document.getElementById("Password").value;
-    let email1=document.getElementById("Email1").value;
+    let email1=document.getElementById("Email1");
+    email1.removeAttribute("disabled");
+    let Email1=email1.value
 
     let updateData=await fetch("/updatedata",{
         method:"post",
         headers:{
             "Content-Type":"application/json"
         },
-        body:JSON.stringify({name,email,pass,email1})
+        body:JSON.stringify({name,email,pass,Email1})
     })
 
     let update=await updateData.json();
