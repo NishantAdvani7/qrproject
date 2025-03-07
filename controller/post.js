@@ -172,16 +172,15 @@ let loginUser=async(req,res)=>{
 let emailDelete=async(req,res)=>{
     try{
         let {emailDelete}=req.body;
+        let finding=await model.findOne({"employees.empemail":emailDelete},{"employees.$":1})
         let deleted=await model.updateOne(
-            {"employees.empemail":emailDelete},
-            {$pull:{employees:{empemail:emailDelete}}}
+            {"employees._id":finding.employees[0]._id},
+            {$pull:{employees:{_id:finding.employees[0]._id}}}
         )
         res.json({delete:true});
     }catch(err){
         console.log(err)
     }
-    
-
 }
 
 let checkEmail=async(req,res)=>{
