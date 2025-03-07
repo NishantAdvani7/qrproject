@@ -138,9 +138,9 @@ let empDetails = async (req, res) => {
 
 let updatedata=async(req,res)=>{
     try{
-        let {name,email,pass,email1}=req.body;
+        let {name,email,pass,Email1}=req.body;
         let update=await model.updateOne(
-            { "employees.empemail":email1  },
+            { "employees.empemail":Email1  },
             { 
                 $set:{"employees.$.empname":name,"employees.$.empemail":email,"employees.$.emppassword":pass}
             }
