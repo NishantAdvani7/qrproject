@@ -16,7 +16,7 @@ const EmployeeSchema = new mongoose.Schema({
     }
 });
 
-const ItemSchema = new mongoose.Schame({
+const ItemSchema = new mongoose.Schema({
     categories: {
         type: String,
     },
