@@ -314,4 +314,40 @@ let empDataInfo=async(req,res)=>{
     }
 }
 
-module.exports={signUpData,data,sendData,empDetails,updatedata,loginUser,emailDelete,checkEmail,checkingOtp,changePass,conform,check5,generate,empDataInfo}
+let updateItem=async(req,res) =>{
+    try{
+        let {hotelName,items}=req.body;
+
+
+        let hotelExists = await model.findOne({ hotel: hotelName });
+
+        if (!hotelExists) {
+            console.error("Error: Hotel not found!", hotelName);
+            return res.status(404).json({ error: "Hotel not found" });
+        }
+
+
+        if (!hotelExists.item || !Array.isArray(hotelExists.item)) {
+            await model.updateOne(
+                { hotel: hotelName },
+                { $set: { item: [] } } 
+            );
+        }
+
+
+        let updatePromises = items.map(async (n) => {
+            return model.updateOne(
+                { hotel: hotelName },
+                { 
+                    $push: { item: { categories: n.category, subcategories: n.subcategory, itemName: n.itemName,itemPrice: n.price } } 
+                }
+            );
+        });
+
+        res.json({ message: true });
+    }catch(err){
+        console.log("Data is gay");
+    }
+}
+
+module.exports={signUpData,data,sendData,empDetails,updatedata,loginUser,emailDelete,checkEmail,checkingOtp,changePass,conform,check5,generate,empDataInfo,updateItem}
