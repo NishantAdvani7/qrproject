@@ -314,40 +314,66 @@ let empDataInfo=async(req,res)=>{
     }
 }
 
-let updateItem=async(req,res) =>{
-    try{
-        let {hotelName,items}=req.body;
+let submit_data=async (req, res) => {
+    console.log("📩 Received Data:", req.body);
 
+    const { hotelName, items } = req.body;
 
-        let hotelExists = await model.findOne({ hotel: hotelName });
-
-        if (!hotelExists) {
-            console.error("Error: Hotel not found!", hotelName);
-            return res.status(404).json({ error: "Hotel not found" });
-        }
-
-
-        if (!hotelExists.item || !Array.isArray(hotelExists.item)) {
-            await model.updateOne(
-                { hotel: hotelName },
-                { $set: { item: [] } } 
-            );
-        }
-
-
-        let updatePromises = items.map(async (n) => {
-            return model.updateOne(
-                { hotel: hotelName },
-                { 
-                    $push: { item: { categories: n.category, subcategories: n.subcategory, itemName: n.itemName,itemPrice: n.price } } 
-                }
-            );
-        });
-
-        res.json({ message: true });
-    }catch(err){
-        console.log("Data is gay");
+    if (!hotelName || !Array.isArray(items) || items.length === 0) {
+        console.error("❌ Invalid Data:", req.body);
+        return res.status(400).json({ error: "Invalid input. Please provide a hotel name and valid items." });
     }
-}
 
-module.exports={signUpData,data,sendData,empDetails,updatedata,loginUser,emailDelete,checkEmail,checkingOtp,changePass,conform,check5,generate,empDataInfo,updateItem}
+    try {
+        // Find the hotel or create a new one
+        let hotel = await Hotel.findOne({ hotelName });
+
+        if (!hotel) {
+            hotel = new Hotel({ hotelName, menu: [] });
+        }
+
+        // Process each item and update the hotel's menu
+        for (let item of items) {
+            const { category, subcategory, itemName, price } = item;
+
+            if (!category || !subcategory || !itemName || isNaN(price)) {
+                console.error("❌ Skipping invalid item:", item);
+                continue;
+            }
+
+            // Find or create the category
+            let categoryIndex = hotel.menu.findIndex((cat) => cat.name === category);
+            if (categoryIndex === -1) {
+                hotel.menu.push({ name: category, subcategories: [] });
+                categoryIndex = hotel.menu.length - 1;
+            }
+
+            // Find or create the subcategory
+            let subcategoryIndex = hotel.menu[categoryIndex].subcategories.findIndex(
+                (sub) => sub.name === subcategory
+            );
+            if (subcategoryIndex === -1) {
+                hotel.menu[categoryIndex].subcategories.push({ name: subcategory, items: [] });
+                subcategoryIndex = hotel.menu[categoryIndex].subcategories.length - 1;
+            }
+
+            // Add the item to the subcategory
+            hotel.menu[categoryIndex].subcategories[subcategoryIndex].items.push({
+                name: itemName,
+                price: parseFloat(price),
+            });
+        }
+
+        // Save the updated hotel document
+        await hotel.save();
+
+        console.log("✅ Data inserted successfully for hotel:", hotelName);
+        res.json({ message: "✅ Data inserted successfully", hotel });
+
+    } catch (error) {
+        console.error("❌ Database error:", error);
+        res.status(500).json({ error: "❌ Database error" });
+    }
+};
+
+module.exports={signUpData,data,sendData,empDetails,updatedata,loginUser,emailDelete,checkEmail,checkingOtp,changePass,conform,check5,generate,empDataInfo,submit_data}
