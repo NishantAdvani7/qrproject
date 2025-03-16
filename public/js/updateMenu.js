@@ -20,7 +20,7 @@ function generateTable() {
     }
 }
 
-document.querySelector('.submit-btn').addEventListener('click', async (e) => {
+document.querySelectorAll('.submit-btn').addEventListener('click', async (e) => {
     e.preventDefault();
 
     const hotelName = document.getElementById('hotel-name').value.trim();
