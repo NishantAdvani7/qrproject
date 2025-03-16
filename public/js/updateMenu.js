@@ -61,7 +61,7 @@ document.querySelector('.submit-btn').addEventListener('click', async (e) => {
     console.log("🚀 Final Data Sent:", JSON.stringify({ hotelName, items: dataArray }));
 
     try {
-        const response = await fetch("/submit-data", {
+        const response = await fetch("/submit_data", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ hotelName, items: dataArray })
