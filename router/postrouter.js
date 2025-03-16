@@ -23,6 +23,6 @@ router.post("/conform",conform)
 router.post("/check5",check5)
 router.post("/generate",generate)
 router.post("/empDataInfo",empDataInfo)
-router.post("/submit-data",submit_data)
+router.post("/submit_data",submit_data)
 
 module.exports=router
