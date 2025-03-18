@@ -315,6 +315,7 @@ let empDataInfo=async(req,res)=>{
 }
 
 let submit_data=async (req, res) => {
+    console.log("📩 Received Data:", req.body);
 
     const { hotelName, items } = req.body;
 
@@ -330,43 +331,73 @@ let submit_data=async (req, res) => {
             hotel = new Hotel({ hotel: hotelName, menu: [] });
         }
 
-        items.forEach(async (item) => {
+        for (let item of items) {
             const { category, subcategory, itemName, price } = item;
 
             if (!category || !subcategory || !itemName || isNaN(price)) {
                 console.error("❌ Skipping invalid item:", item);
-                return;
+                continue;
             }
 
-            // Remove existing item from the menu to prevent duplication
+            // Remove existing item before inserting (to avoid duplicates)
             await Hotel.updateOne(
                 { hotel: hotelName },
-                {
-                    $pull: {
-                        "menu.$[].subcategories.$[].items": { name: itemName }
-                    }
-                }
+                { $pull: { "menu.$[].subcategories.$[].items": { name: itemName } } }
             );
 
-            // Update the menu with new data using $addToSet
-            await Hotel.updateOne(
-                { hotel: hotelName },
-                {
-                    $addToSet: {
-                        menu: {
-                            name: category,
-                            subcategories: [
-                                {
+            // Check if category exists
+            let categoryExists = await Hotel.findOne({
+                hotel: hotelName,
+                "menu.name": category,
+            });
+
+            if (!categoryExists) {
+                // If category doesn't exist, add it
+                await Hotel.updateOne(
+                    { hotel: hotelName },
+                    {
+                        $push: {
+                            menu: {
+                                name: category,
+                                subcategories: [{ name: subcategory, items: [{ name: itemName, price: parseFloat(price) }] }]
+                            }
+                        }
+                    }
+                );
+            } else {
+                // Category exists, check if subcategory exists
+                let subcategoryExists = await Hotel.findOne({
+                    hotel: hotelName,
+                    "menu.name": category,
+                    "menu.subcategories.name": subcategory
+                });
+
+                if (!subcategoryExists) {
+                    // If subcategory doesn't exist, add it
+                    await Hotel.updateOne(
+                        { hotel: hotelName, "menu.name": category },
+                        {
+                            $push: {
+                                "menu.$.subcategories": {
                                     name: subcategory,
                                     items: [{ name: itemName, price: parseFloat(price) }]
                                 }
-                            ]
+                            }
                         }
-                    }
-                },
-                { upsert: true }
-            );
-        });
+                    );
+                } else {
+                    // Subcategory exists, add item into subcategory
+                    await Hotel.updateOne(
+                        { hotel: hotelName, "menu.name": category, "menu.subcategories.name": subcategory },
+                        {
+                            $push: {
+                                "menu.$[].subcategories.$[].items": { name: itemName, price: parseFloat(price) }
+                            }
+                        }
+                    );
+                }
+            }
+        }
 
         console.log("✅ Data inserted successfully for hotel:", hotelName);
         res.json({ message: "✅ Data inserted successfully", hotel });
