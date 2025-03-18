@@ -340,20 +340,20 @@ let submit_data=async (req, res) => {
             }
 
             // Remove existing item before inserting (to avoid duplicates)
-            await Hotel.updateOne(
+            await model.updateOne(
                 { hotel: hotelName },
                 { $pull: { "menu.$[].subcategories.$[].items": { name: itemName } } }
             );
 
             // Check if category exists
-            let categoryExists = await Hotel.findOne({
+            let categoryExists = await model.findOne({
                 hotel: hotelName,
                 "menu.name": category,
             });
 
             if (!categoryExists) {
                 // If category doesn't exist, add it
-                await Hotel.updateOne(
+                await model.updateOne(
                     { hotel: hotelName },
                     {
                         $push: {
@@ -366,7 +366,7 @@ let submit_data=async (req, res) => {
                 );
             } else {
                 // Category exists, check if subcategory exists
-                let subcategoryExists = await Hotel.findOne({
+                let subcategoryExists = await model.findOne({
                     hotel: hotelName,
                     "menu.name": category,
                     "menu.subcategories.name": subcategory
@@ -374,7 +374,7 @@ let submit_data=async (req, res) => {
 
                 if (!subcategoryExists) {
                     // If subcategory doesn't exist, add it
-                    await Hotel.updateOne(
+                    await model.updateOne(
                         { hotel: hotelName, "menu.name": category },
                         {
                             $push: {
@@ -387,7 +387,7 @@ let submit_data=async (req, res) => {
                     );
                 } else {
                     // Subcategory exists, add item into subcategory
-                    await Hotel.updateOne(
+                    await model.updateOne(
                         { hotel: hotelName, "menu.name": category, "menu.subcategories.name": subcategory },
                         {
                             $push: {
