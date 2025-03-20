@@ -322,23 +322,19 @@ let submit_data=async (req, res) => {
             return res.status(400).json({ error: "Invalid data format" });
         }
 
-        // Check if the hotel already exists
-        let hotel = await Hotel.findOne({ hotelName });
+        // Check if categories exist for this hotel
+        let existingCategory = await model.findOne({ hotelName });
 
-        if (hotel) {
-            // Update existing hotel data
-            hotel.categories = categories;
-            await hotel.save();
-            return res.status(200).json({ message: "Hotel data updated successfully!" });
+        if (existingCategory) {
+            // Add new categories to existing hotel categories
+            existingCategory.subcategories.push(...categories);
+            await existingCategory.save();
+            return res.status(200).json({ message: "Categories updated successfully!" });
         } else {
-            // Create new hotel entry
-            const newHotel = new Hotel({ hotelName, categories });
-            await newHotel.save();
-            return res.status(201).json({ message: "Hotel data saved successfully!" });
+            return res.status(404).json({ message: "Hotel not found. Cannot add categories." });
         }
     } catch (err) {
         res.status(500).json({ error: err.message });
     }
 };
-
 module.exports={signUpData,data,sendData,empDetails,updatedata,loginUser,emailDelete,checkEmail,checkingOtp,changePass,conform,check5,generate,empDataInfo,submit_data}
