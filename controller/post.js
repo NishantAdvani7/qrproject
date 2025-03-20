@@ -315,96 +315,29 @@ let empDataInfo=async(req,res)=>{
 }
 
 let submit_data=async (req, res) => {
-    console.log("📩 Received Data:", req.body);
-
-    const { hotelName, items } = req.body;
-
-    if (!hotelName || !Array.isArray(items) || items.length === 0) {
-        console.error("❌ Invalid Data:", req.body);
-        return res.status(400).json({ error: "Invalid input. Please provide a hotel name and valid items." });
-    }
-
     try {
-        let hotel = await Hotel.findOne({ hotel: hotelName });
+        const { hotelName, categories } = req.body;
 
-        if (!hotel) {
-            hotel = new Hotel({ hotel: hotelName, menu: [] });
+        if (!hotelName || !categories || !Array.isArray(categories)) {
+            return res.status(400).json({ error: "Invalid data format" });
         }
 
-        for (let item of items) {
-            const { category, subcategory, itemName, price } = item;
+        // Check if the hotel already exists
+        let hotel = await Hotel.findOne({ hotelName });
 
-            if (!category || !subcategory || !itemName || isNaN(price)) {
-                console.error("❌ Skipping invalid item:", item);
-                continue;
-            }
-
-            // Remove existing item before inserting (to avoid duplicates)
-            await model.updateOne(
-                { hotel: hotelName },
-                { $pull: { "menu.$[].subcategories.$[].items": { name: itemName } } }
-            );
-
-            // Check if category exists
-            let categoryExists = await model.findOne({
-                hotel: hotelName,
-                "menu.name": category,
-            });
-
-            if (!categoryExists) {
-                // If category doesn't exist, add it
-                await model.updateOne(
-                    { hotel: hotelName },
-                    {
-                        $push: {
-                            menu: {
-                                name: category,
-                                subcategories: [{ name: subcategory, items: [{ name: itemName, price: parseFloat(price) }] }]
-                            }
-                        }
-                    }
-                );
-            } else {
-                // Category exists, check if subcategory exists
-                let subcategoryExists = await model.findOne({
-                    hotel: hotelName,
-                    "menu.name": category,
-                    "menu.subcategories.name": subcategory
-                });
-
-                if (!subcategoryExists) {
-                    // If subcategory doesn't exist, add it
-                    await model.updateOne(
-                        { hotel: hotelName, "menu.name": category },
-                        {
-                            $push: {
-                                "menu.$.subcategories": {
-                                    name: subcategory,
-                                    items: [{ name: itemName, price: parseFloat(price) }]
-                                }
-                            }
-                        }
-                    );
-                } else {
-                    // Subcategory exists, add item into subcategory
-                    await model.updateOne(
-                        { hotel: hotelName, "menu.name": category, "menu.subcategories.name": subcategory },
-                        {
-                            $push: {
-                                "menu.$[].subcategories.$[].items": { name: itemName, price: parseFloat(price) }
-                            }
-                        }
-                    );
-                }
-            }
+        if (hotel) {
+            // Update existing hotel data
+            hotel.categories = categories;
+            await hotel.save();
+            return res.status(200).json({ message: "Hotel data updated successfully!" });
+        } else {
+            // Create new hotel entry
+            const newHotel = new Hotel({ hotelName, categories });
+            await newHotel.save();
+            return res.status(201).json({ message: "Hotel data saved successfully!" });
         }
-
-        console.log("✅ Data inserted successfully for hotel:", hotelName);
-        res.json({ message: "✅ Data inserted successfully", hotel });
-
-    } catch (error) {
-        console.error("❌ Database error:", error);
-        res.status(500).json({ error: "❌ Database error" });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
     }
 };
 
