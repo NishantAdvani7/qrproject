@@ -17,18 +17,18 @@ const EmployeeSchema = new mongoose.Schema({
 });
 
 const itemSchema = new mongoose.Schema({
-    name: { type: String, required: true }, // Name of the item
-    price: { type: Number, required: true }, // Price of the item
+    itemName: { type: String, required: true },
+    price: { type: Number, required: true }
 });
 
 const subcategorySchema = new mongoose.Schema({
-    name: { type: String, required: true }, // Name of the subcategory
-    items: [itemSchema], // Array of items in the subcategory
+    subcategoryName: { type: String, required: true },
+    items: [itemSchema]
 });
 
 const categorySchema = new mongoose.Schema({
-    name: { type: String, required: true }, // Name of the category
-    subcategories: [subcategorySchema], // Array of subcategories in the category
+    categoryName: { type: String, required: true },
+    subcategories: [subcategorySchema]
 });
 
 let schema=new mongoose.Schema({
@@ -50,12 +50,9 @@ let schema=new mongoose.Schema({
         type: [EmployeeSchema], 
         default: []  
     },
-   menu:{
-       type:[categorySchema],
-       default:[]
-   }
+   categories: [categorySchema]
 })
 
-let model=mongoose.models.hotelInfodata || mongoose.model("hotelInfodata",schema);
+let model=mongoose.models.hotelInfodatass || mongoose.model("hotelInfodatass",schema);
 
 module.exports=model;
