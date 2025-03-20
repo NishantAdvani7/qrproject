@@ -53,6 +53,6 @@ let schema=new mongoose.Schema({
    categories: [categorySchema]
 })
 
-let model=mongoose.models.hotelsInfodatas || mongoose.model("hotelsInfodatas",schema);
+let model=mongoose.models.hotelsInfodatasUser || mongoose.model("hotelsInfodatasUser",schema);
 
 module.exports=model;
