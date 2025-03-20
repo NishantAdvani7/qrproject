@@ -323,7 +323,7 @@ let submit_data=async (req, res) => {
         }
 
         // Check if categories exist for this hotel
-        let existingCategory = await model.findOne({ hotelName });
+        let existingCategory = await model.findOne({hotel: hotelName });
 
         if (existingCategory) {
             // Add new categories to existing hotel categories
