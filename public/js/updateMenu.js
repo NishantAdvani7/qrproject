@@ -25,7 +25,7 @@ function sendData() {
         subcategory.items.push({ itemName, price });
     });
 
-    fetch("/sbumit_data", {
+    fetch("/submit_data", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ hotelName, categories })
