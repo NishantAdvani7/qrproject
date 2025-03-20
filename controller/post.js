@@ -314,7 +314,7 @@ let empDataInfo=async(req,res)=>{
     }
 }
 
-let submit_data=async (req, res) => {
+let submit_data = async (req, res) => {
     try {
         const { hotelName, categories } = req.body;
 
@@ -322,19 +322,53 @@ let submit_data=async (req, res) => {
             return res.status(400).json({ error: "Invalid data format" });
         }
 
-        // Check if categories exist for this hotel
-        let existingCategory = await model.findOne({hotel: hotelName });
+        // Find hotel by name
+        let hotel = await model.findOne({ hotel: hotelName });
 
-        if (existingCategory) {
-            // Add new categories to existing hotel categories
-            existingCategory.subcategories.push(...categories);
-            await existingCategory.save();
-            return res.status(200).json({ message: "Categories updated successfully!" });
+        if (!hotel) {
+            // If the hotel doesn't exist, create a new one
+            hotel = new model({
+                hotel: hotelName,
+                categories: categories  // Directly add categories
+            });
+
+            await hotel.save();
+            return res.status(201).json({ message: "Hotel and categories added successfully!" });
         } else {
-            return res.status(404).json({ message: "Hotel not found. Cannot add categories." });
+            // If hotel exists, update categories
+            categories.forEach((newCategory) => {
+                let existingCategory = hotel.categories.find(
+                    (cat) => cat.categoryName === newCategory.categoryName
+                );
+
+                if (existingCategory) {
+                    // Add new subcategories to existing category
+                    newCategory.subcategories.forEach((newSubcategory) => {
+                        let existingSubcategory = existingCategory.subcategories.find(
+                            (sub) => sub.subcategoryName === newSubcategory.subcategoryName
+                        );
+
+                        if (existingSubcategory) {
+                            // Add new items to existing subcategory
+                            existingSubcategory.items.push(...newSubcategory.items);
+                        } else {
+                            // Add new subcategory
+                            existingCategory.subcategories.push(newSubcategory);
+                        }
+                    });
+                } else {
+                    // Add new category
+                    hotel.categories.push(newCategory);
+                }
+            });
+
+            await hotel.save();
+            return res.status(200).json({ message: "Categories updated successfully!" });
         }
     } catch (err) {
+        console.error("Error:", err);
         res.status(500).json({ error: err.message });
     }
 };
+
 module.exports={signUpData,data,sendData,empDetails,updatedata,loginUser,emailDelete,checkEmail,checkingOtp,changePass,conform,check5,generate,empDataInfo,submit_data}
