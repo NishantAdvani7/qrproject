@@ -1,184 +1,170 @@
-/* General Styles */
-body {
-    font-family: 'Poppins', sans-serif;
-    background: linear-gradient(135deg, #000000, #002200);
-    color: #00ff00;
-    display: flex;
-    margin: 0;
-    overflow-x: hidden;
-}
+ @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
 
-/* Sidebar */
-.sidebar {
-    width: 260px;
-    background: rgba(0, 204, 0, 0.2);
-    backdrop-filter: blur(10px);
-    padding: 20px;
-    height: 100vh;
-    position: fixed;
-    left: 0;
-    top: 0;
-    box-shadow: 4px 0 15px rgba(0, 255, 0, 0.3);
-    transition: transform 0.3s ease-in-out;
-    border-right: 2px solid rgba(0, 255, 0, 0.5);
-}
+        /* General Styles */
+        body {
+            font-family: 'Orbitron', sans-serif;
+            background: radial-gradient(circle, #001a00, #000000);
+            color: #00ff00;
+            display: flex;
+            margin: 0;
+            overflow-x: hidden;
+        }
 
-.sidebar h2 {
-    color: #ffffff;
-    text-align: center;
-    font-size: 26px;
-    text-shadow: 0 0 8px rgba(0, 255, 0, 0.7);
-}
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            background: rgba(0, 204, 0, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            border-right: 2px solid rgba(0, 255, 0, 0.5);
+            box-shadow: 4px 0 20px rgba(0, 255, 0, 0.4);
+            transition: transform 0.3s ease-in-out;
+        }
 
-.sidebar ul {
-    list-style: none;
-    padding: 0;
-}
+        .sidebar h2 {
+            color: #ffffff;
+            text-align: center;
+            font-size: 26px;
+            text-shadow: 0 0 8px rgba(0, 255, 0, 0.9);
+        }
 
-.sidebar ul li {
-    padding: 15px;
-    text-align: center;
-    cursor: pointer;
-    border-radius: 8px;
-    transition: 0.3s ease-in-out;
-}
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
 
-.sidebar ul li a {
-    color: #ffffff;
-    text-decoration: none;
-    font-weight: bold;
-    display: block;
-    transition: color 0.3s;
-}
+        .sidebar ul li {
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: 0.3s ease-in-out;
+        }
 
-.sidebar ul li:hover {
-    background: rgba(255, 255, 255, 0.1);
-    transform: scale(1.05);
-}
+        .sidebar ul li a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            display: block;
+            transition: color 0.3s;
+        }
 
-/* Mobile Sidebar Toggle */
-.menu-toggle {
-    display: none;
-    position: fixed;
-    top: 15px;
-    left: 15px;
-    background: #00cc00;
-    padding: 10px;
-    border-radius: 8px;
-    box-shadow: 0 4px 15px rgba(0, 255, 0, 0.5);
-    cursor: pointer;
-}
+        .sidebar ul li:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: scale(1.1);
+        }
 
-.menu-toggle:hover {
-    background: #009900;
-}
+        /* Main Content */
+        .container {
+            margin-left: 280px;
+            max-width: 80%;
+            padding: 20px;
+            text-align: center;
+            transition: margin 0.3s ease-in-out;
+        }
 
-/* Main Content */
-.container {
-    margin-left: 280px;
-    max-width: 80%;
-    padding: 20px;
-    text-align: center;
-    transition: margin 0.3s ease-in-out;
-}
+        h1 {
+            font-size: 28px;
+            text-shadow: 0 0 10px rgba(0, 255, 0, 0.8);
+        }
 
-/* Input Box Styling */
-input {
-    padding: 12px;
-    flex: 1 1 calc(50% - 12px);
-    min-width: 160px;
-    background: rgba(34, 34, 34, 0.9);
-    color: #00ff00;
-    border: 1px solid #00ff00;
-    border-radius: 8px;
-    font-size: 16px;
-    text-align: center;
-    transition: 0.3s ease-in-out;
-    box-shadow: 0 0 8px rgba(0, 255, 0, 0.3);
-}
+        /* Input Box Styling */
+        input {
+            padding: 12px;
+            flex: 1 1 calc(50% - 12px);
+            min-width: 160px;
+            background: rgba(20, 20, 20, 0.9);
+            color: #00ff00;
+            border: 1px solid #00ff00;
+            border-radius: 8px;
+            font-size: 16px;
+            text-align: center;
+            transition: 0.3s ease-in-out;
+            box-shadow: 0 0 10px rgba(0, 255, 0, 0.4);
+        }
 
-input::placeholder {
-    color: #00aa00;
-}
+        input::placeholder {
+            color: #00aa00;
+        }
 
-input:focus {
-    outline: none;
-    box-shadow: 0 0 15px rgba(0, 255, 0, 0.8);
-    transform: scale(1.05);
-}
+        input:focus {
+            outline: none;
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.9);
+            transform: scale(1.1);
+        }
 
-/* Input Group */
-.input-group {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin: 15px 0;
-    background: rgba(26, 26, 26, 0.9);
-    padding: 15px;
-    border-radius: 8px;
-    box-shadow: 0 0 15px rgba(0, 255, 0, 0.5);
-    transition: transform 0.3s;
-    justify-content: space-between;
-}
+        /* Input Group */
+        .input-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 15px 0;
+            background: rgba(26, 26, 26, 0.8);
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.6);
+            transition: transform 0.3s;
+            justify-content: space-between;
+        }
 
-.input-group:hover {
-    transform: scale(1.03);
-}
+        .input-group:hover {
+            transform: scale(1.05);
+        }
 
-/* Save Button */
-#saveBtn {
-    position: fixed;
-    bottom: 15px;
-    right: 20px;
-    padding: 12px 25px;
-    background: linear-gradient(135deg, #00cc00, #009900);
-    color: white;
-    font-size: 18px;
-    border: none;
-    cursor: pointer;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0, 255, 0, 0.8);
-    transition: 0.3s;
-    font-weight: bold;
-}
+        /* Save Button */
+        #saveBtn {
+            position: fixed;
+            bottom: 15px;
+            right: 20px;
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #00ff00, #009900);
+            color: white;
+            font-size: 18px;
+            border: none;
+            cursor: pointer;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 255, 0, 1);
+            transition: 0.3s;
+            font-weight: bold;
+        }
 
-#saveBtn:hover {
-    background: #007700;
-    transform: scale(1.1);
-    box-shadow: 0 6px 20px rgba(0, 255, 0, 1);
-}
+        #saveBtn:hover {
+            background: #007700;
+            transform: scale(1.2);
+            box-shadow: 0 8px 25px rgba(0, 255, 0, 1);
+        }
 
-/* Responsive Design */
-@media (max-width: 768px) {
-    .container {
-        margin-left: 0;
-        max-width: 100%;
-    }
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                margin-left: 0;
+                max-width: 100%;
+            }
 
-    .sidebar {
-        width: 100%;
-        height: auto;
-        position: fixed;
-        top: 0;
-        left: -100%;
-        text-align: center;
-        transition: 0.3s ease-in-out;
-    }
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: fixed;
+                top: 0;
+                left: -100%;
+                text-align: center;
+                transition: 0.3s ease-in-out;
+            }
 
-    .sidebar.active {
-        left: 0;
-    }
+            .sidebar.active {
+                left: 0;
+            }
 
-    .menu-toggle {
-        display: block;
-    }
+            .input-group {
+                flex-direction: column;
+            }
 
-    .input-group {
-        flex-direction: column;
-    }
-
-    input {
-        flex: 1 1 100%;
-        max-width: 100%;
-    }
-}
+            input {
+                flex: 1 1 100%;
+                max-width: 100%;
+            }
+        }
