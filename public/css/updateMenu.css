@@ -5,10 +5,7 @@ body {
     color: #00ff00;
     display: flex;
     margin: 0;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    flex-direction: column;
+    overflow-x: hidden;
 }
 
 /* Sidebar */
@@ -22,36 +19,82 @@ body {
     left: 0;
     top: 0;
     box-shadow: 4px 0 15px rgba(0, 255, 0, 0.3);
-    border-right: 2px solid rgba(0, 255, 0, 0.5);
     transition: transform 0.3s ease-in-out;
+    border-right: 2px solid rgba(0, 255, 0, 0.5);
 }
 
+.sidebar h2 {
+    color: #ffffff;
+    text-align: center;
+    font-size: 26px;
+    text-shadow: 0 0 8px rgba(0, 255, 0, 0.7);
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar ul li {
+    padding: 15px;
+    text-align: center;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: 0.3s ease-in-out;
+}
+
+.sidebar ul li a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+    display: block;
+    transition: color 0.3s;
+}
+
+.sidebar ul li:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: scale(1.05);
+}
+
+/* Mobile Sidebar Toggle */
+.menu-toggle {
+    display: none;
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    background: #00cc00;
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 255, 0, 0.5);
+    cursor: pointer;
+}
+
+.menu-toggle:hover {
+    background: #009900;
+}
+
+/* Main Content */
 .container {
-    max-width: 700px;
-    width: 90%;
+    margin-left: 280px;
+    max-width: 80%;
     padding: 20px;
     text-align: center;
-    background: rgba(0, 0, 0, 0.8);
-    backdrop-filter: blur(10px);
-    border-radius: 12px;
-    box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
+    transition: margin 0.3s ease-in-out;
 }
 
-/* Input Styling */
+/* Input Box Styling */
 input {
-    width: 100%;
-    max-width: 350px;
     padding: 12px;
+    flex: 1 1 calc(50% - 12px);
+    min-width: 160px;
     background: rgba(34, 34, 34, 0.9);
     color: #00ff00;
-    border: 2px solid #00ff00;
+    border: 1px solid #00ff00;
     border-radius: 8px;
     font-size: 16px;
     text-align: center;
-    transition: all 0.3s ease-in-out;
+    transition: 0.3s ease-in-out;
     box-shadow: 0 0 8px rgba(0, 255, 0, 0.3);
-    display: block;
-    margin: 10px auto;
 }
 
 input::placeholder {
@@ -70,12 +113,12 @@ input:focus {
     flex-wrap: wrap;
     gap: 12px;
     margin: 15px 0;
-    background: rgba(26, 26, 26, 0.8);
+    background: rgba(26, 26, 26, 0.9);
     padding: 15px;
     border-radius: 8px;
     box-shadow: 0 0 15px rgba(0, 255, 0, 0.5);
     transition: transform 0.3s;
-    justify-content: space-around;
+    justify-content: space-between;
 }
 
 .input-group:hover {
@@ -84,6 +127,9 @@ input:focus {
 
 /* Save Button */
 #saveBtn {
+    position: fixed;
+    bottom: 15px;
+    right: 20px;
     padding: 12px 25px;
     background: linear-gradient(135deg, #00cc00, #009900);
     color: white;
@@ -94,7 +140,6 @@ input:focus {
     box-shadow: 0 4px 15px rgba(0, 255, 0, 0.8);
     transition: 0.3s;
     font-weight: bold;
-    margin-top: 20px;
 }
 
 #saveBtn:hover {
@@ -106,15 +151,34 @@ input:focus {
 /* Responsive Design */
 @media (max-width: 768px) {
     .container {
-        width: 95%;
+        margin-left: 0;
+        max-width: 100%;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: fixed;
+        top: 0;
+        left: -100%;
+        text-align: center;
+        transition: 0.3s ease-in-out;
+    }
+
+    .sidebar.active {
+        left: 0;
+    }
+
+    .menu-toggle {
+        display: block;
     }
 
     .input-group {
         flex-direction: column;
-        align-items: center;
     }
 
     input {
-        width: 90%;
+        flex: 1 1 100%;
+        max-width: 100%;
     }
 }
