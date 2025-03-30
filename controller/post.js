@@ -269,7 +269,7 @@ try {
     let { comapny, qrnum } = req.body;
 
     for (let i = 1; i <= parseInt(qrnum); i++) {
-        let url = `https://qr.com/${comapny}/${i}`;
+        let url = `https://qr.com/?lh=${comapny}&?num=${i}`;
 
 
         let qrPromise = new Promise((resolve, reject) => {
