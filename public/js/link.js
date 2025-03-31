@@ -45,9 +45,7 @@ document.getElementById("send").addEventListener("click", async (e) => {
             body: JSON.stringify({ hotelName, hotelPassword })
         });
 
-        if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`);
-        }
+        
 
         let res = await response.json();
         
