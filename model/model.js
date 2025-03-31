@@ -46,6 +46,10 @@ let schema=new mongoose.Schema({
         type:String,
         required:true
     },
+     temp:{
+        type:String,
+        default:""
+    },
     employees: {
         type: [EmployeeSchema], 
         default: []  
