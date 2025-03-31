@@ -371,40 +371,54 @@ let submit_data = async (req, res) => {
     }
 };
 
-let genratePass=async(req,res)=>{
-    let {hotelName,hotelPassword}=req.body;
-    let checked=await model.find({hotel:hotelName})
-    if(checked.length>0){
-        let store=CryptoJS.AES.encrypt(hotelPassword, 'kick').toString();
-        let store1=CryptoJS.AES.encrypt(hotelName, 'kick1').toString();
-
-        let send=await model.updateOne(
-            {
-                hotel:hotelName
-
-            },
-            {$set:{
-                temp:hotelPassword
-            }}
+let genratePass = async (req, res) => {
+    try {
+        let { hotelName, hotelPassword } = req.body;
         
-        )
+        if (!hotelName || !hotelPassword) {
+            return res.status(400).json({ check: false, message: "Hotel name and password are required" });
+        }
 
-        res.json({"check":true,store,store1})
+        let checked = await model.find({ hotel: hotelName });
+        if (checked.length > 0) {
+            let store = CryptoJS.AES.encrypt(hotelPassword, 'kick').toString();
+            let store1 = CryptoJS.AES.encrypt(hotelName, 'kick1').toString();
+
+            await model.updateOne(
+                { hotel: hotelName },
+                { $set: { temp: hotelPassword } }
+            );
+
+            return res.json({ check: true, store, store1 });
+        } else {
+            return res.status(404).json({ check: false, message: "Hotel not found" });
+        }
+    } catch (error) {
+        console.error('Error in genratePass:', error);
+        return res.status(500).json({ check: false, message: "Internal server error" });
     }
-    
-
 }
 
-let deletes=async(req,res)=>{
-    let {hotel,pass}=req.body;
-    
-    let check=await model.find({hotel,password:pass});
+let deletes = async (req, res) => {
+    try {
+        let { hotel, pass } = req.body;
+        
+        if (!hotel || !pass) {
+            return res.status(400).json({ check: false, message: "Hotel name and password are required" });
+        }
 
-    if(check.length>0){
-        await model.updateOne({hotel,password:pass},{$unset:{temp:1}})
-        res.json({"check":true})
+        let check = await model.find({ hotel, password: pass });
+
+        if (check.length > 0) {
+            await model.updateOne({ hotel, password: pass }, { $unset: { temp: 1 } });
+            return res.json({ check: true });
+        } else {
+            return res.status(404).json({ check: false, message: "Invalid credentials" });
+        }
+    } catch (error) {
+        console.error('Error in deletes:', error);
+        return res.status(500).json({ check: false, message: "Internal server error" });
     }
-
 }
 
 module.exports={signUpData,data,sendData,empDetails,updatedata,loginUser,emailDelete,checkEmail,checkingOtp,changePass,conform,check5,generate,empDataInfo,submit_data,genratePass,deletes}
