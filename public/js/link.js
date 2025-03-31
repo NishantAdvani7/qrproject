@@ -37,7 +37,7 @@ document.getElementById("send").addEventListener("click", async (e) => {
     }
 
     try {
-        let send = await fetch("/genratePass", {
+        let response = await fetch("/genratePass", {
             method: "post",
             headers: {
                 "Content-Type": "application/json"
@@ -45,22 +45,24 @@ document.getElementById("send").addEventListener("click", async (e) => {
             body: JSON.stringify({ hotelName, hotelPassword })
         });
 
-        let res = await send.json();
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+
+        let res = await response.json();
         
         if (res.check) {
             closeAllPopups();
             
-            // Store the current link data
             currentLink = {
                 hotelName,
                 url: `https://kitchen-jno6.onrender.com/?h=${res.store1}&?p=${res.store}`,
                 password: hotelPassword
             };
 
-            // Update the UI
             displayCurrentLink();
         } else {
-            alert("There was an error generating the link. Please try again.");
+            alert(res.message || "There was an error generating the link. Please try again.");
         }
     } catch (error) {
         console.error('Error:', error);
@@ -73,17 +75,28 @@ document.getElementById("confirmDelete").addEventListener("click", async (e) => 
     let deleteHotelName = document.getElementById("deleteHotelName").value;
     let deletePassword = document.getElementById("deletePassword").value;
 
-    let del=await fetch("/deletes",{
-        method:"post",
-        headers:{
-            "Content-Type":"application/json"
-        },
-        body:JSON.stringify({hotel:deleteHotelName,pass:deletePassword})
-    })
+    try {
+        let response = await fetch("/deletes", {
+            method: "post",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ hotel: deleteHotelName, pass: deletePassword })
+        });
 
-    let res=await del.json();
-    if(res.check){
-        location.reload()
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+
+        let res = await response.json();
+        if (res.check) {
+            location.reload();
+        } else {
+            alert(res.message || "Failed to delete link. Please check your credentials.");
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        alert("There was an error deleting the link. Please try again.");
     }
 });
 
