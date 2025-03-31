@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Link - Admin Panel</title>
+    <link rel="stylesheet" href="../css/link.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+</head>
+<body>
+    <div class="sidebar">
+        <h2><i class="fas fa-user-shield"></i> Admin Panel</h2>
+        <ul class="nav-links">
+            <li><a href="/"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="/aboutUs"><i class="fas fa-info-circle"></i> About Us</a></li>
+            <li><a href="/feedback"><i class="fas fa-comment-alt"></i> Feedback</a></li>
+            <li class="active"><a href="#"><i class="fas fa-user-cog"></i> Admin</a></li>
+            <li><a href="/inputUser"><i class="fas fa-user-edit"></i> Put User Details</a></li>
+            <li><a href="/link"><i class="fas fa-link"></i> Link</a></li>
+            <br/><br/><br/><br/><br/><br/><br/><br/><br/><br/>
+            <li><a href="/signOut"><i class="fas fa-sign-out-alt"></i> Sign out</a></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <div class="header">
+            <h1><i class="fas fa-link"></i> Generate Kitchen Link</h1>
+        </div>
+
+        <div id="linkContainer">
+            <!-- Link cards will be displayed here -->
+            <div class="no-link-message" id="noLinkMessage">
+                <p>No link generated yet. Click the button below to create one.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Create New Kitchen Access</h3>
+            <p>Generate a secure link for kitchen staff to access their order dashboard. This link will be protected with the password you provide.</p>
+            <button class="btn-primary" id="generateBtn" onclick="openGeneratePopup()"><i class="fas fa-plus-circle"></i> Generate New Link</button>
+        </div>
+    </div>
+
+    <!-- Generate Link Popup -->
+    <div class="overlay" id="overlay" onclick="closeAllPopups()"></div>
+    <div class="popup" id="generatePopup">
+        <h3><i class="fas fa-key"></i> Generate Secure Link</h3>
+        <input type="text" placeholder="Hotel name" id="hotel" required>
+        <input type="password" placeholder="Create a password" id="password" required>
+        <button class="send-btn" id="send"><i class="fas fa-paper-plane"></i> Generate Link</button>
+    </div>
+
+    <!-- Delete Link Popup -->
+    <div class="popup" id="deletePopup">
+        <h3><i class="fas fa-trash-alt"></i> Delete Link</h3>
+        <p>Please enter the hotel name and password to confirm deletion:</p>
+        <input type="text" placeholder="Enter hotel name" id="deleteHotelName" required>
+        <input type="password" placeholder="Enter password" id="deletePassword" required>
+        <div class="btn-group">
+            <button class="cancel-btn" onclick="closeAllPopups()"><i class="fas fa-times"></i> Cancel</button>
+            <button class="delete-btn" id="confirmDelete"><i class="fas fa-trash"></i> Delete</button>
+        </div>
+    </div>
+
+    <div class="floating-btn" onclick="openGeneratePopup()">
+        <i class="fas fa-plus"></i>
+    </div>
+
+    <script src="../js/link.js"></script>
+</body>
+</html>
