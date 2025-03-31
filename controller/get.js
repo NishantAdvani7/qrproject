@@ -65,5 +65,8 @@ let qrCode=(_,res)=>{
 let updateMenu=(_,res)=>{
     res.render("updateMenu");
 }
+let link=(_,res)=>{
+    res.render("link")
+}
 
-module.exports={home,feedback,login,signUp,aboutUs,otpVerification,admin,inputUser,signOut,forgotPass,otpNewPass,setNewPass,qrCode,updateMenu}
+module.exports={home,feedback,login,signUp,aboutUs,otpVerification,admin,inputUser,signOut,forgotPass,otpNewPass,setNewPass,qrCode,updateMenu,link}
