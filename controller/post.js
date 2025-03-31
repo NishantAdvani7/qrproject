@@ -371,4 +371,40 @@ let submit_data = async (req, res) => {
     }
 };
 
-module.exports={signUpData,data,sendData,empDetails,updatedata,loginUser,emailDelete,checkEmail,checkingOtp,changePass,conform,check5,generate,empDataInfo,submit_data}
+let genratePass=async(req,res)=>{
+    let {hotelName,hotelPassword}=req.body;
+    let checked=await model.find({hotel:hotelName})
+    if(checked.length>0){
+        let store=CryptoJS.AES.encrypt(hotelPassword, 'kick').toString();
+        let store1=CryptoJS.AES.encrypt(hotelName, 'kick1').toString();
+
+        let send=await model.updateOne(
+            {
+                hotel:hotelName
+
+            },
+            {$set:{
+                temp:hotelPassword
+            }}
+        
+        )
+
+        res.json({"check":true,store,store1})
+    }
+    
+
+}
+
+let deletes=async(req,res)=>{
+    let {hotel,pass}=req.body;
+    
+    let check=await model.find({hotel,password:pass});
+
+    if(check.length>0){
+        await model.updateOne({hotel,password:pass},{$unset:{temp:1}})
+        res.json({"check":true})
+    }
+
+}
+
+module.exports={signUpData,data,sendData,empDetails,updatedata,loginUser,emailDelete,checkEmail,checkingOtp,changePass,conform,check5,generate,empDataInfo,submit_data,genratePass,deletes}
