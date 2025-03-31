@@ -1,0 +1,31 @@
+{
+  "name": "qrhotel",
+  "version": "1.0.0",
+  "description": "qr code for hotel menu",
+  "main": "index.js",
+  "scripts": {
+    "start": "nodemon index.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@kinde-oss/kinde-node-express": "^1.6.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "crypto": "^1.0.1",
+    "crypto-js": "^4.2.0",
+    "dotenv": "^16.4.7",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "local-storage": "^2.0.0",
+    "mongoose": "^8.10.1",
+    "mysql": "^2.18.1",
+    "node-localstorage": "^3.0.5",
+    "nodemailer": "^6.10.0",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}
