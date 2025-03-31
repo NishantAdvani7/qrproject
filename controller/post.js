@@ -4,6 +4,7 @@ let {randomInt} = require("crypto");
 // let conn=require("../connection/db");
 let jwt=require("jsonwebtoken");
 let model=require("../model/model.js");
+let CryptoJS=require("crypto-js")
 require("dotenv").config();
 
 
